@@ -1,0 +1,23 @@
+
+.student-layout {
+    display: flex;
+    flex-direction: row;    
+    align-items: flex-start;
+    border: 1px solid gray;
+    min-height: calc(100vh - 50px); 
+}
+
+
+.main-content {
+    flex: 1;                
+    display: flex;
+    flex-direction: column; 
+    gap: 20px;              
+    height: 100%; 
+    gap: 80px;
+}
+
+.textfiles {
+    margin-bottom: auto;
+    width: 100%; 
+}

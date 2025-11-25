@@ -1,0 +1,50 @@
+
+#cs{
+    background-color: rgb(208, 213, 213);
+    border: 0;
+    border-radius: 10px;
+    width: 20vw;
+
+}
+
+.conmen{
+    display: flex;
+    justify-content: flex-start;
+    flex-direction: column;
+    border: 1px solid rgb(175, 172, 172);
+    border-radius: 5px;
+    margin: 3px;
+    margin-left: 10px;
+    width: 20vw;
+    height: 90vh;
+    gap: 20px;
+    
+}
+
+.lists {
+    display: flex;
+    justify-content: flex-start;
+    align-items: flex-start;
+    flex-direction: column;
+    margin-left: 4px;
+}
+
+.conmen h3{
+    text-align: center;
+}
+
+a:link{
+    color: black;
+    text-decoration: none;
+}
+
+a:active {
+  color: black;
+  text-decoration: underline;
+}
+
+a:visited {
+  color: black;
+  background-color: transparent;
+  text-decoration: underline;
+}

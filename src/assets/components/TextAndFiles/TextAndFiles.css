@@ -1,0 +1,40 @@
+
+.uploadfilestext{
+    display: flex;
+    justify-content: flex-start;
+    align-items: flex-start;
+    flex-direction: row;
+    gap: 9px;
+    
+}
+ 
+.text-editor {
+  width: 100%;
+  min-height: 150px;
+  padding: 10px;
+  font-size: 16px;
+  line-height: 1.5;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  resize: vertical; 
+}
+
+
+.uploadfilestext button{
+    border: 0;
+    color: rgb(28, 28, 127);
+    width: 5vw;
+    height: 6vh;
+    font-size: 30px;
+    font-weight: bold;
+    background-color: rgb(173, 199, 238);
+}
+
+.uploadfilestext button:hover{
+    background-color: rgb(44, 44, 119);
+    color: white;
+}
+
+.text-item {
+    white-space: pre-wrap;
+}

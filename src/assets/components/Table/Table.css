@@ -1,0 +1,77 @@
+
+.container{
+    flex-shrink: 0;
+}
+.calendar-wrapper {
+  min-height: 450px;
+  position: relative;
+  display: flex;
+  justify-content: flex-end;
+  
+}
+
+.react-calendar {
+    width: 850px;        
+    max-width: 100%;
+    background-color: #fff;
+    margin-left: 1px;  
+    margin-right: 0;
+    
+}
+
+.react-calendar__tile {
+    padding: 6px; 
+    height: 80px; 
+    text-align: center;
+    line-height: 1.5;
+    border: 0;
+    border-radius: 6px;
+    margin: 5px;
+}
+
+.react-calendar__tile--active {
+    background: rgb(118, 119, 121); 
+    color: white;
+    border-radius: 4px;
+}
+
+.react-calendar__tile:hover{
+    background-color: rgb(118, 119, 121);
+}
+
+.day-schedule {
+  display: flex;
+  flex-direction: column;
+  margin-top: 10px;
+  background: #f7f7f7;
+  padding: 20px;
+  border-radius: 12px;
+  margin-top: -40px;
+}
+
+.hours-container {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.hour-block {
+  display: flex;
+  padding: 10px;
+  background: white;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+}
+
+button{
+    width: 8vw;
+    height: 4vh;
+    background-color: rgb(163, 162, 162);
+    border: 1px solid rgb(53, 52, 52);
+    border-radius: 30px;
+}
+
+button:hover{
+    background-color: rgb(105, 105, 105);
+}
+
