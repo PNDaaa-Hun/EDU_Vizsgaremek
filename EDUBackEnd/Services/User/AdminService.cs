@@ -1,6 +1,7 @@
 ﻿using EDUBackEnd.Data;
 using EDUBackEnd.Interfaces.User;
 using EDUBackEnd.Models.Users;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 
 namespace EDUBackEnd.Services.User
@@ -9,10 +10,13 @@ namespace EDUBackEnd.Services.User
     {
         readonly string IdNotFound = "No id was found";
         private readonly AppDbContext _context;
+        private readonly UserManager<Models.Users.User> _userManager;
 
-        public AdminService(AppDbContext context)
+        public AdminService(AppDbContext context,
+            UserManager<Models.Users.User> userManager)
         {
             _context = context;
+            _userManager = userManager;
         }
 
         public async Task CreateAdminAsync(Admin admin)
@@ -21,7 +25,7 @@ namespace EDUBackEnd.Services.User
             await _context.SaveChangesAsync();
         }
 
-        public async Task CreateSchoolAsync(School school)
+        public async Task CreateSchoolAsync(Models.Users.School school)
         {
             await _context.Schools.AddAsync(school);
             await _context.SaveChangesAsync();
@@ -62,7 +66,7 @@ namespace EDUBackEnd.Services.User
 
         public async Task DeleteSchoolAsync(int schoolId)
         {
-            School school = await GetSchoolByIdAsync(schoolId);
+            Models.Users.School school = await GetSchoolByIdAsync(schoolId);
             _context.Schools.Remove(school);
             await _context.SaveChangesAsync();
         }
@@ -70,7 +74,13 @@ namespace EDUBackEnd.Services.User
         public async Task DeleteStudentAsync(string studentId)
         {
             Student student = await GetStudentByIdAsync(studentId);
+            var user = await _userManager.Users.FirstOrDefaultAsync(u => u.StudentId == student.Id);
+            if (user != null)
+            {
+                await _userManager.DeleteAsync(user);
+            }
             _context.Students.Remove(student);
+            
             await _context.SaveChangesAsync();
         }
 
@@ -83,35 +93,35 @@ namespace EDUBackEnd.Services.User
 
         public async Task<Admin> GetAdminByIdAsync(int adminId)
         {
-            Admin? admin = await _context.Admins.AsNoTracking().FirstOrDefaultAsync(a => a.Id == adminId);
+            Admin? admin = await _context.Admins.FirstOrDefaultAsync(a => a.Id == adminId);
             if (admin is null)
                 throw new Exception(IdNotFound);
             return admin;
         }
 
-        public async Task<List<Admin>> GetAllAdminsAsync()
+        public async Task<List<Admin>> GetAdminsAsync()
         {
             return await _context.Admins.AsNoTracking().ToListAsync();
         }
 
-        public async Task<List<School>> GetAllSchoolsAsync()
+        public async Task<List<Models.Users.School>> GetSchoolsAsync()
         {
             return await _context.Schools.AsNoTracking().ToListAsync();
         }
 
-        public async Task<List<Student>> GetAllStudentsAsync()
+        public async Task<List<Student>> GetStudentsAsync()
         {
             return await _context.Students.AsNoTracking().ToListAsync();
         }
 
-        public async Task<List<Teacher>> GetAllTeachersAsync()
+        public async Task<List<Teacher>> GetTeachersAsync()
         {
             return await _context.Teachers.AsNoTracking().ToListAsync();
         }
 
-        public async Task<School> GetSchoolByIdAsync(int schoolId)
+        public async Task<Models.Users.School> GetSchoolByIdAsync(int schoolId)
         {
-            School? school = await _context.Schools.AsNoTracking().FirstOrDefaultAsync(s => s.Id == schoolId);
+            Models.Users.School? school = await _context.Schools.FirstOrDefaultAsync(s => s.Id == schoolId);
             if (school is null)
                 throw new Exception(IdNotFound);
             return school;
@@ -119,7 +129,7 @@ namespace EDUBackEnd.Services.User
 
         public async Task<Student> GetStudentByIdAsync(string studentId)
         {
-            Student? student = await _context.Students.AsNoTracking().FirstOrDefaultAsync(s => s.Id == studentId);
+            Student? student = await _context.Students.FirstOrDefaultAsync(s => s.Id == studentId);
             if (student is null)
                 throw new Exception(IdNotFound);
             return student;
@@ -127,7 +137,7 @@ namespace EDUBackEnd.Services.User
 
         public async Task<Teacher> GetTeacherByIdAsync(int teacherId)
         {
-            Teacher? teacher = await _context.Teachers.AsNoTracking().FirstOrDefaultAsync(t => t.Id == teacherId);
+            Teacher? teacher = await _context.Teachers.FirstOrDefaultAsync(t => t.Id == teacherId);
             if (teacher is null)
                 throw new Exception(IdNotFound);
             return teacher;
@@ -142,7 +152,7 @@ namespace EDUBackEnd.Services.User
             await _context.SaveChangesAsync();
         }
 
-        public async Task UpdateSchoolAsync(School school)
+        public async Task UpdateSchoolAsync(Models.Users.School school)
         {
             if (school is null)
                 throw new Exception("School object is null");

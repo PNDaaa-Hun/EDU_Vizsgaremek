@@ -1,106 +1,70 @@
-﻿using EDUBackEnd.Dtos.Adding;
-using EDUBackEnd.Interfaces.TimeTable;
-using EDUBackEnd.Models.Timetable.Lesson;
-using EDUBackEnd.Models.Timetable.Scheduler;
+﻿using EDUBackEnd.Dtos.TimeTable;
+using EDUBackEnd.Services.School;
+using EDUBackEnd.Services.Timetable;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 
-namespace EDUBackEnd.Controllers.TimeTable
+namespace EDUBackEnd.Controllers.Timetable
 {
     [Route("api/[controller]")]
     [ApiController]
-    public class TimetableController : ControllerBase
+    [Authorize]
+    public class TimeTableController : ControllerBase
     {
-        private readonly ITimetableService _timetableService;
-
-        public TimetableController(ITimetableService timetableService)
+        private readonly ScheduleService _scheduleService;
+        private readonly TimeTableGenerateService _generateService;
+        private readonly SchoolSetupService _setupService;
+        public TimeTableController(ScheduleService scheduleService,
+            TimeTableGenerateService generateService,
+            SchoolSetupService setupService)
         {
-            _timetableService = timetableService;
+            _scheduleService = scheduleService;
+            _generateService = generateService;
+            _setupService = setupService;
         }
-
-        // ================================================================
-        // GENERATE TIMETABLE USING SCHEDULER
-        // ================================================================
+        [HttpPost]
+        public async Task<IActionResult> Add([FromBody] CreateScheduleDto dto)
+        {
+            try
+            {
+                await _scheduleService.AddEntryAsync(
+                    dto.SchoolClassId,
+                    dto.SubjectId,
+                    dto.TeacherId,
+                    dto.TimeSlotId
+                    );
+                return Ok();
+            }
+            catch (Exception ex)
+            {
+                return BadRequest(ex.Message);
+            }
+        }
+        [HttpGet]
+        public async Task<IActionResult> Get()
+        {
+            var schedule = await _scheduleService.GetScheduleAsync();
+            return Ok(schedule);
+        }
         [HttpPost("generate")]
-        public async Task<IActionResult> Generate([FromBody] SchedulerRequest request)
+        public async Task<IActionResult> Generate()
         {
-            var result = await _timetableService.GenerateTimetableAsync(request);
-            return Ok(result);
+            try
+            {
+                await _generateService.GenerateTimeTable();
+                return Ok("Timetable generated successfully.");
+            }
+            catch (Exception ex)
+            {
+                return BadRequest(ex.Message);
+            }
         }
-
-        // ================================================================
-        // ASSIGNMENTS CRUD (uses DTO for POST)
-        // ================================================================
-        [HttpPost("assignments")]
-        public async Task<ActionResult<Assingment>> CreateAssignment([FromBody] AssingmentCreateDto dto)
+        [HttpPost("setup")]
+        public async Task<IActionResult> SetupSchool()
         {
-            var assignment = await _timetableService.AddAssignmentAsync(dto);
-            return CreatedAtAction(nameof(GetAssignmentByCourseId), new { courseId = assignment }, assignment);
-        }
-
-        [HttpGet("assignments/{courseId}")]
-        public async Task<ActionResult<Assingment>> GetAssignmentByCourseId(int courseId)
-        {
-            var assignment = await _timetableService.GetAssignmentByCourseIdAsync(courseId);
-            if (assignment == null) return NotFound();
-            return Ok(assignment);
-        }
-
-        [HttpDelete("assignments/{id}")]
-        public async Task<IActionResult> DeleteAssignment(int id)
-        {
-            var deleted = await _timetableService.RemoveAssignmentAsync(id);
-            if (!deleted) return NotFound();
-            return NoContent();
-        }
-
-        [HttpPut("assignments/{id}")]
-        public async Task<IActionResult> UpdateAssignment(int id, [FromBody] Assingment dto)
-        {
-            var updated = await _timetableService.UpdateAssignmentAsync(id, dto);
-            if (updated == null) return NotFound();
-            return Ok(updated);
-        }
-
-        // ================================================================
-        // TEACHER ABSENCE HANDLING
-        // ================================================================
-        [HttpPost("teacher-absent/{teacherId}")]
-        public async Task<IActionResult> MarkTeacherAbsent(int teacherId, [FromQuery] DateTime day)
-        {
-            var result = await _timetableService.MarkTeacherAbsentAsync(teacherId, day);
-            return Ok(result);
-        }
-
-        // ================================================================
-        // GET TIMETABLE BY TEACHER, GROUP OR ROOM
-        // ================================================================
-        [HttpGet("teacher/{teacherId}")]
-        public async Task<IActionResult> GetTeacherTimetable(int teacherId)
-        {
-            var result = await _timetableService.GetTimetableForTeacherAsync(teacherId);
-            return Ok(result);
-        }
-
-        [HttpGet("group/{groupId}")]
-        public async Task<IActionResult> GetGroupTimetable(int groupId)
-        {
-            var result = await _timetableService.GetTimetableForGroupAsync(groupId);
-            return Ok(result);
-        }
-
-        [HttpGet("room/{roomId}")]
-        public async Task<IActionResult> GetRoomTimetable(int roomId)
-        {
-            var result = await _timetableService.GetTimetableForRoomAsync(roomId);
-            return Ok(result);
-        }
-
-        [HttpGet("full")]
-        public async Task<IActionResult> GetFullTimetable()
-        {
-            var result = await _timetableService.GetFullTimetableAsync();
-            return Ok(result);
+            await _setupService.SeedBasicDataAsync();
+            return Ok("School initialized.");
         }
     }
 }

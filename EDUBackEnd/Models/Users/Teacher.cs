@@ -1,11 +1,12 @@
 ﻿using EDUBackEnd.Enums;
+using EDUBackEnd.Interfaces.Timetable;
 using Microsoft.AspNetCore.Identity;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 
 namespace EDUBackEnd.Models.Users
 {
-    public class Teacher
+    public class Teacher : ISchoolEntity
     {
         [Key]
         public int Id { get; set; }
@@ -13,10 +14,9 @@ namespace EDUBackEnd.Models.Users
         public string? MiddleName { get; set; }
         public required string LastName { get; set; }
 
-        [ForeignKey("School")]
+        [ForeignKey(nameof(School))]
         public required int SchoolId { get; set; }
+        public School? School { get; set; }
 
-        public required List<int> AvailableTimeSlotIds { get; set; }
-        public required Role Role { get; set; }
     }
 }

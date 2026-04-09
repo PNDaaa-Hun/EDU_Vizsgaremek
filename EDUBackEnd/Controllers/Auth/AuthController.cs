@@ -20,7 +20,7 @@ namespace EDUBackEnd.Controllers.Auth
         [HttpPost("forgot-password")]
         public async Task<IActionResult> ForgotPassword(ForgotPasswrordRequest request)
         {
-            var sent = await _authService.ForgotPasswordAsync(request.Email);
+            var sent = await _authService.SendPasswordResetEmail(request.Email);
             if(!sent)
                 return NotFound("No email was found");
             return Ok("Email was sent for reset your password");
@@ -28,7 +28,7 @@ namespace EDUBackEnd.Controllers.Auth
         [HttpPost("reset-password")]
         public async Task<IActionResult> ResetPassword(ResetPasswordDto request)
         {
-            var ok = await _authService.ResetPasswordAsync(request.Token, request.NewPassword,request.NewConfirmPassword);
+            var ok = await _authService.ResetPasswordAsync(request.Token!, request.NewPassword, request.NewConfirmPassword);
             if (!ok)
                 return BadRequest("The token was invalid or expired");
             return Ok("Password was changed successfully.");

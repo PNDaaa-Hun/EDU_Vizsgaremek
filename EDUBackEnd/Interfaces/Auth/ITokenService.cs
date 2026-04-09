@@ -2,6 +2,6 @@
 {
     public interface ITokenService
     {
-        string CreateToken(Models.Users.User user);
+        Task<string> CreateToken(Models.Users.User user);
     }
 }

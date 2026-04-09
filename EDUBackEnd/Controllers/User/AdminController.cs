@@ -7,11 +7,14 @@ using Microsoft.EntityFrameworkCore;
 using Org.BouncyCastle.Crypto.Generators;
 using System.Threading.Tasks;
 using EDUBackEnd.Dtos.Update;
+using Microsoft.AspNetCore.Authorization;
 
 namespace EDUBackEnd.Controllers.User
 {
+    
     [Route("api/[controller]")]
     [ApiController]
+    [Authorize(Roles = "Admin")]
     public class AdminController : ControllerBase
     {
         private readonly IAdminService _adminService;
@@ -19,31 +22,33 @@ namespace EDUBackEnd.Controllers.User
         {
             _adminService = adminService;
         }
-        [HttpGet("allAdmins")]
+       
+        [HttpGet("admins")]
         public async Task<IActionResult> GetAdminsAsnyc()
         {
-            var admins = await _adminService.GetAllAdminsAsync();
+            var admins = await _adminService.GetAdminsAsync();
             return Ok(admins);
         }
-        [HttpGet("allSchools")]
+
+        [HttpGet("schools")]
         public async Task<IActionResult> GetSchoolsAsync()
         {
-            var schools = await _adminService.GetAllSchoolsAsync();
+            var schools = await _adminService.GetSchoolsAsync();
             return Ok(schools);
         }
-        [HttpGet("allStudent")]
+        [HttpGet("students")]
         public async Task<IActionResult> GetStudentsAsync()
         {
-            var students = await _adminService.GetAllStudentsAsync();
+            var students = await _adminService.GetStudentsAsync();
             return Ok(students);
         }
-        [HttpGet("allTeacher")]
+        [HttpGet("teachers")]
         public async Task<IActionResult> GetTeachersAsync()
         {
-            var teachers = await _adminService.GetAllTeachersAsync();
+            var teachers = await _adminService.GetTeachersAsync();
             return Ok(teachers);
         }
-        [HttpPost("addAdmin")]
+        [HttpPost("admins")]
         public async Task<IActionResult> CreateAdminAsync(AddAdminDto addAdminDto)
         {
             Admin admin = new Admin
@@ -51,13 +56,12 @@ namespace EDUBackEnd.Controllers.User
                 FirstName = addAdminDto.FirstName,
                 MiddleName = addAdminDto.MiddleName,
                 LastName = addAdminDto.LastName,
-                Role = Enums.Role.Admin,
                 SchoolId = addAdminDto.SchoolId
             };
             await _adminService.CreateAdminAsync(admin);
             return Ok();
         }
-        [HttpPost("addSchool")]
+        [HttpPost("schools")]
         public async Task<IActionResult> CreateSchoolAsync(AddSchoolDto addSchoolDto)
         {
             School school = new School
@@ -67,13 +71,12 @@ namespace EDUBackEnd.Controllers.User
                 Region = addSchoolDto.Region,
                 PostalCode = addSchoolDto.PostalCode,
                 City = addSchoolDto.City,
-                Address = addSchoolDto.Address,
-                ActiveStudents = addSchoolDto.ActiveStudents
+                Address = addSchoolDto.Address
             };
             await _adminService.CreateSchoolAsync(school);
             return Ok();
         }
-        [HttpPost("addTeacher")]
+        [HttpPost("teachers")]
         public async Task<IActionResult> CreateTeacherAsync(AddTeacherDto addTeacherDto)
         {
             Teacher teacher = new Teacher
@@ -82,13 +85,11 @@ namespace EDUBackEnd.Controllers.User
                 LastName = addTeacherDto.LastName,
                 MiddleName = addTeacherDto.MiddleName,
                 SchoolId = addTeacherDto.SchoolId,
-                Role = Enums.Role.Teacher,
-                AvailableTimeSlotIds = addTeacherDto.AvailableTimeSlotIds
             };
             await _adminService.CreateTeacherAsync(teacher);
             return Ok();
         }
-        [HttpPost("addStudent")]
+        [HttpPost("students")]
         public async Task<IActionResult> CreateStudent([FromBody] AddStudentDto dto)
         {
             Student student = new Student
@@ -96,7 +97,6 @@ namespace EDUBackEnd.Controllers.User
                 FirstName = dto.FirstName,
                 MiddleName = dto.MiddleName,
                 LastName = dto.LastName,
-                Role = Enums.Role.Student,
                 SchoolId = dto.SchoolId
             };
 
@@ -104,7 +104,7 @@ namespace EDUBackEnd.Controllers.User
 
             return Ok(createdStudent);
         }
-        [HttpDelete("school/{schoolId}")]
+        [HttpDelete("schools/{schoolId}")]
         public async Task<IActionResult> DeleteSchoolAsync(int schoolId)
         {
             var school = await _adminService.GetSchoolByIdAsync(schoolId);
@@ -115,7 +115,7 @@ namespace EDUBackEnd.Controllers.User
             await _adminService.DeleteSchoolAsync(schoolId);
             return Ok();
         }
-        [HttpDelete("student/{studentId}")]
+        [HttpDelete("students/{studentId}")]
         public async Task<IActionResult> DeleteStudentAsync(string studentId)
         {
             var student = await _adminService.GetStudentByIdAsync(studentId);
@@ -126,7 +126,7 @@ namespace EDUBackEnd.Controllers.User
             await _adminService.DeleteStudentAsync(studentId);
             return Ok();
         }
-        [HttpDelete("admin/{adminId}")]
+        [HttpDelete("admins/{adminId}")]
         public async Task<IActionResult> DeleteAdminAsync(int adminId)
         {
             var admin = await _adminService.GetAdminByIdAsync(adminId);
@@ -137,7 +137,7 @@ namespace EDUBackEnd.Controllers.User
             await _adminService.DeleteAdminAsync(adminId);
             return Ok();
         }
-        [HttpDelete("teacher/{teacherId}")]
+        [HttpDelete("teachers/{teacherId}")]
         public async Task<IActionResult> DeleteTeacherAsync(int teacherId)
         {
             var teacher = await _adminService.GetTeacherByIdAsync(teacherId);
@@ -150,7 +150,7 @@ namespace EDUBackEnd.Controllers.User
 
 
         }
-        [HttpGet("student/{studentId}")]
+        [HttpGet("students/{studentId}")]
         public async Task<IActionResult> GetStudentByIdAsync(string studentId)
         {
             var student = await _adminService.GetStudentByIdAsync(studentId);
@@ -161,7 +161,7 @@ namespace EDUBackEnd.Controllers.User
             return Ok(student.Id);
         }
 
-        [HttpGet("teacher/{teacherId}")]
+        [HttpGet("teachers/{teacherId}")]
         public async Task<IActionResult> GetTeacherByIdAsync(int teacherId)
         {
             var teacher = await _adminService.GetTeacherByIdAsync(teacherId);
@@ -171,7 +171,7 @@ namespace EDUBackEnd.Controllers.User
             }
             return Ok(teacher);
         }
-        [HttpGet("school/{schoolId}")]
+        [HttpGet("schools/{schoolId}")]
         public async Task<IActionResult> GetSchoolByIdAsync(int schoolId)
         {
             var school = await _adminService.GetSchoolByIdAsync(schoolId);
@@ -181,7 +181,7 @@ namespace EDUBackEnd.Controllers.User
             }
             return Ok(school);
         }
-        [HttpGet("admin/{adminId}")]
+        [HttpGet("admins/{adminId}")]
         public async Task<IActionResult> GetAdminByIdAsync(int adminId)
         {
             var admin = await _adminService.GetAdminByIdAsync(adminId);
@@ -191,7 +191,7 @@ namespace EDUBackEnd.Controllers.User
             }
             return Ok(admin);
         }
-        [HttpPut("student/{id}")]
+        [HttpPut("students/{id}")]
         public async Task<IActionResult> UpdateStudentAsync(string id, [FromBody] UpdateStudentDto? updatedStudent)
         {
             var existingStudent = await _adminService.GetStudentByIdAsync(id);
@@ -199,13 +199,13 @@ namespace EDUBackEnd.Controllers.User
             {
                 return NotFound("Student not found");
             }
-            existingStudent.FirstName = updatedStudent.FirstName;
-            existingStudent.LastName = updatedStudent.LastName;
+            existingStudent.FirstName = updatedStudent!.FirstName!;
+            existingStudent.LastName = updatedStudent.LastName!;
             existingStudent.SchoolId = updatedStudent.SchoolId;
             await _adminService.UpdateStudentAsync(existingStudent);
             return Ok();
         }
-        [HttpPut("teacher/{id}")]
+        [HttpPut("teachers/{id}")]
         public async Task<IActionResult> UpdateTeacherAsync(int id, [FromBody] UpdateTeacherDto updatedTeacher)
         {
             var existingTeacher = await _adminService.GetTeacherByIdAsync(id);
@@ -213,13 +213,13 @@ namespace EDUBackEnd.Controllers.User
             {
                 return NotFound("Teacher not found");
             }
-            existingTeacher.FirstName = updatedTeacher.FirstName;
-            existingTeacher.LastName = updatedTeacher.LastName;
+            existingTeacher.FirstName = updatedTeacher.FirstName!;
+            existingTeacher.LastName = updatedTeacher.LastName!;
             existingTeacher.SchoolId = updatedTeacher.SchoolId;
             await _adminService.UpdateTeacherAsync(existingTeacher);
             return Ok();
         }
-        [HttpPut("admin/{id}")]
+        [HttpPut("admins/{id}")]
         public async Task<IActionResult> UpdateAdminAsync(int id, [FromBody] UpdateAdminDto? updatedAdmin)
         {
             var existingAdmin = await _adminService.GetAdminByIdAsync(id);
@@ -227,13 +227,13 @@ namespace EDUBackEnd.Controllers.User
             {
                 return NotFound("Admin not found");
             }
-            existingAdmin.FirstName = updatedAdmin.FirstName;
-            existingAdmin.LastName = updatedAdmin.LastName;
+            existingAdmin.FirstName = updatedAdmin!.FirstName!;
+            existingAdmin.LastName = updatedAdmin.LastName!;
             existingAdmin.SchoolId = updatedAdmin.SchoolId;
             await _adminService.UpdateAdminAsync(existingAdmin);
             return Ok();
         }
-        [HttpPut("school/{id}")]
+        [HttpPut("schools/{id}")]
         public async Task<IActionResult> UpdateSchoolAsync(int id,[FromBody] UpdateSchoolDto? updateSchoolDto)
         {
             var existingSchool = await _adminService.GetSchoolByIdAsync(id);
@@ -241,8 +241,7 @@ namespace EDUBackEnd.Controllers.User
             {
                 return NotFound("School not found");
             }
-            existingSchool.Name = updateSchoolDto.Name;
-            existingSchool.ActiveStudents = updateSchoolDto.ActiveStudents;
+            existingSchool.Name = updateSchoolDto!.Name!;
             await _adminService.UpdateSchoolAsync(existingSchool);
             return Ok();
         }

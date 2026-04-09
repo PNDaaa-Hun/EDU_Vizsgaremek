@@ -12,11 +12,11 @@ namespace EDUBackEnd.Models.Users
         public required string FirstName { get; set; }
         public string? MiddleName { get; set; }
         public required string LastName { get; set; }
+        public School? School { get; set; }
         [ForeignKey("School")]
         public required int SchoolId { get; set; }
-
-        public required Role Role { get; set; }
-
-
+        public ICollection<Grade>? Grades { get; set; }
+        [ForeignKey("Grade")]
+        public int? GradeId { get; set; }
     }
 }

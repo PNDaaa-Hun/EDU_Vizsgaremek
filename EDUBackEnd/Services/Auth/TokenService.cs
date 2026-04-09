@@ -1,4 +1,6 @@
-﻿using EDUBackEnd.Interfaces.Auth;
+﻿using EDUBackEnd.Enums;
+using EDUBackEnd.Interfaces.Auth;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.IdentityModel.Tokens;
 using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
@@ -10,30 +12,43 @@ namespace EDUBackEnd.Services.Auth
     {
         private readonly IConfiguration _config;
         private readonly SymmetricSecurityKey _key;
-        public TokenService(IConfiguration config)
+        private readonly UserManager<Models.Users.User> _userManager;
+        public TokenService(IConfiguration config, UserManager<Models.Users.User> userManager)
         {
             _config = config;
             _key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(_config["JWT:Key"]!));
+            _userManager = userManager;
         }
-        public string CreateToken(Models.Users.User user)
+        public async Task<string> CreateToken(Models.Users.User user)
         {
-            List<Claim> claims = new List<Claim>()
+            var claims = new List<Claim>
+    {
+        new Claim(ClaimTypes.NameIdentifier, user.Id.ToString()),
+        new Claim(ClaimTypes.Name, user.UserName!),
+        new Claim(ClaimTypes.Email, user.Email!)
+    };
+            var roles = await _userManager.GetRolesAsync(user);
+            foreach (var role in roles)
             {
-                new Claim(JwtRegisteredClaimNames.Email, user.Email!),
-                new Claim(JwtRegisteredClaimNames.GivenName, user.UserName!)
-            };
+                claims.Add(new Claim(ClaimTypes.Role, role));
+            }
 
-            var credit = new SigningCredentials(_key, SecurityAlgorithms.HmacSha256Signature);
-            var tokenDescriptor = new SecurityTokenDescriptor()
+            claims.Add(new Claim("SchoolId", user.SchoolId.ToString()));
+
+            var creds = new SigningCredentials(_key, SecurityAlgorithms.HmacSha256);
+
+            var tokenDescriptor = new SecurityTokenDescriptor
             {
                 Subject = new ClaimsIdentity(claims),
                 Expires = DateTime.UtcNow.AddDays(7),
-                SigningCredentials = credit,
+                SigningCredentials = creds,
                 Issuer = _config["JWT:Issuer"],
                 Audience = _config["JWT:Audience"]
             };
+
             var tokenHandler = new JwtSecurityTokenHandler();
             var token = tokenHandler.CreateToken(tokenDescriptor);
+
             return tokenHandler.WriteToken(token);
         }
     }

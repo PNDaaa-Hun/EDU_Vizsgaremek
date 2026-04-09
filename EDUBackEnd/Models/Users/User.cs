@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Identity;
+﻿using EDUBackEnd.Enums;
+using Microsoft.AspNetCore.Identity;
 using System.ComponentModel.DataAnnotations.Schema;
 
 namespace EDUBackEnd.Models.Users
@@ -14,8 +15,13 @@ namespace EDUBackEnd.Models.Users
         public Student? Student { get; set; }
         [ForeignKey("Student")]
         public string? StudentId { get; set; }
-        public string? PasswordResetToken { get; set; }
+
+        public int SchoolId { get; set; }
+
+        public TwoFactorMethod TwoFactorMethod { get; set; }
+        public string? ResetPasswordToken { get; set; }
 
         public DateTime? PasswordResetTokenExpiry { get; set; }
+        public bool IsOnline { get; set; }
     }
 }

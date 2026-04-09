@@ -7,29 +7,29 @@ namespace EDUBackEnd.Interfaces.User
     public interface IAdminService
     {
         // Get All
-        Task<List<Student>> GetAllStudentsAsync();
-        Task<List<Teacher>> GetAllTeachersAsync();
-        Task<List<Admin>> GetAllAdminsAsync();
-        Task<List<School>> GetAllSchoolsAsync();
+        Task<List<Student>> GetStudentsAsync();
+        Task<List<Teacher>> GetTeachersAsync();
+        Task<List<Admin>> GetAdminsAsync();
+        Task<List<Models.Users.School>> GetSchoolsAsync();
 
         // Get by Id
         Task<Student> GetStudentByIdAsync(string studentId);
         Task<Teacher> GetTeacherByIdAsync(int teacherId);
         Task<Admin> GetAdminByIdAsync(int adminId);
-        Task<School> GetSchoolByIdAsync(int schoolId);
+        Task<Models.Users.School> GetSchoolByIdAsync(int schoolId);
 
         // Create
         Task CreateAdminAsync(Admin admin);
         Task<Student> CreateStudentAsync(Student student);
         Task<string> GenerateUniqueStudentIdAsync();
         Task CreateTeacherAsync(Teacher teacher);
-        Task CreateSchoolAsync(School school);
+        Task CreateSchoolAsync(Models.Users.School school);
 
         // Update
         Task UpdateStudentAsync(Student student);
         Task UpdateTeacherAsync(Teacher teacher);
         Task UpdateAdminAsync(Admin admin);
-        Task UpdateSchoolAsync(School school);
+        Task UpdateSchoolAsync(Models.Users.School school);
 
         // Delete
         Task DeleteStudentAsync(string studentId);
