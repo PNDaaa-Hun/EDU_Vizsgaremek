@@ -16,13 +16,13 @@ namespace EDUBackEnd.Controllers.Attachment
         {
             _bookService = bookService;
         }
-        [HttpPost]
+        [HttpPost("books/create")]
         public async Task<IActionResult> Create([FromBody] AddBookDto dto)
         {
             var id = await _bookService.CreateAsync(dto);
             return Ok(id);
         }
-        [HttpGet("{id}")]
+        [HttpGet("books/{id}")]
         public async Task<IActionResult> GetById(Guid id)
         {
             return Ok(await _bookService.GetByIdAsync(id));
@@ -32,7 +32,7 @@ namespace EDUBackEnd.Controllers.Attachment
         {
             return Ok(await _bookService.GetAllAsync());
         }
-        [HttpDelete("{id}")]
+        [HttpDelete("books/{id}")]
         public async Task<IActionResult> Delete(Guid id)
         {
             await _bookService.DeleteAsync(id);

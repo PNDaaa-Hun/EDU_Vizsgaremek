@@ -13,14 +13,14 @@ namespace EDUBackEnd.Controllers.Attachment
         {
             _attachmentService = attachmentService;
         }
-        [HttpPost("Upload")]
+        [HttpPost("attachments/upload")]
         public async Task<IActionResult> Upload(IFormFile file)
         {
             var result = await _attachmentService.UploadAsync(file);
             return Ok(result);
         }
 
-        [HttpGet("{id}")]
+        [HttpGet("attachments/{id}")]
         public async Task<IActionResult> Download(Guid id)
         {
             var (stream, meta) = await _attachmentService.DownloadAsync(id);
@@ -32,7 +32,7 @@ namespace EDUBackEnd.Controllers.Attachment
             );
         }
 
-        [HttpDelete("{id}")]
+        [HttpDelete("attachments/{id}")]
         public async Task<IActionResult> Delete(Guid id)
         {
             await _attachmentService.DeleteAsync(id);

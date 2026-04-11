@@ -1,6 +1,7 @@
 ﻿using EDUBackEnd.Data;
 using EDUBackEnd.Dtos.Adding;
 using EDUBackEnd.Interfaces.Attachment;
+using EDUBackEnd.Models.Attachment;
 
 namespace EDUBackEnd.Services.Attachment
 {
@@ -42,7 +43,7 @@ namespace EDUBackEnd.Services.Attachment
                 await file.CopyToAsync(stream);
             }
 
-            var attachment = new Models.Attachment.Attachment
+            var attachment = new Models.Attachment.Attachments
             {
                 Id = Guid.NewGuid(),
                 OriginalFileName = Path.GetFileName(file.FileName),
@@ -59,7 +60,7 @@ namespace EDUBackEnd.Services.Attachment
             return attachment.Id;
         }
 
-        public async Task<(FileStream Stream, Models.Attachment.Attachment Meta)> DownloadAsync(Guid id)
+        public async Task<(Stream Stream, Attachments Meta)> DownloadAsync(Guid id)
         {
             var attachment = await _db.Attachments.FindAsync(id)
                 ?? throw new FileNotFoundException();

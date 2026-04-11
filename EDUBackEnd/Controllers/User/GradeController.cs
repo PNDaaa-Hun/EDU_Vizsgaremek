@@ -1,6 +1,8 @@
 ﻿using EDUBackEnd.Data;
 using EDUBackEnd.Dtos.Adding;
+using EDUBackEnd.Dtos.Update;
 using EDUBackEnd.Enums;
+using EDUBackEnd.Interfaces.User;
 using EDUBackEnd.Models.Users;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
@@ -14,42 +16,65 @@ namespace EDUBackEnd.Controllers.User
     [ApiController]
     public class GradeController : ControllerBase
     {
-        private readonly AppDbContext _context;
-        public GradeController(AppDbContext context)
+        private readonly IGradeService _gradeService;
+        public GradeController(IGradeService gradeService)
         {
-            _context = context;
+            _gradeService = gradeService;
         }
         [Authorize(Roles = "Teacher")]
-        [HttpPost("grades/add")]
+        [HttpPost("grades")]
         public async Task<IActionResult> AddGrade(AddGradeDto dto)
         {
-            if(dto.Value<1 || dto.Value > 5)
-                return BadRequest("Grade value must be between 1 and 5.");
-            var student = await _context.Students.FirstOrDefaultAsync(s => s.Id == dto.StudentId);
-            if (student == null)
-                return NotFound("Student not found.");
-            var grade = new Grade
+            var result = _gradeService.AddGradesAsync(dto);
+            if (result == null)
             {
-                StudentId = dto.StudentId,
-                Subject = dto.Subject,
-                Value = dto.Value,
-                CreatedAt = DateTime.UtcNow
-            };
-            _context.Grades.Add(grade);
-            await _context.SaveChangesAsync();
-            return Ok("Grade added successfully.");
+                return BadRequest("Failed to add grade.");
+            }
+            return Ok(result);
+
         }
-        [Authorize(Roles = "Student , Teacher")]
-        [HttpGet("/grades/get")]
+        [Authorize(Roles = "Teacher")]
+        [Authorize(Roles = "Student")]
+        [HttpGet("/grades")]
         public async Task<IActionResult> GetGrades()
         {
-            string? userId = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
-            if (userId == null)
-                return Unauthorized("User not found.");
-            var grades = await _context.Grades
-                .Where(g => g.StudentId == userId)
-                .ToListAsync();
+            var grades = _gradeService.GetGrades();
             return Ok(grades);
+        }
+        [Authorize(Roles = "Teacher")]
+        [HttpDelete("grades/{id}")]
+        public async Task<IActionResult> DeleteGrade(int id)
+        {
+            await _gradeService.DeleteGrades(id);
+            return NoContent();
+        }
+        [Authorize(Roles = "Teacher")]
+        [HttpPut("grades/{id}")]
+        public async Task<IActionResult> UpdateGrade(int id, UpdateGradeDto gradeDto)
+        {
+            var existingGrade = await _gradeService.GetGradesById(id);
+            if (existingGrade == null)
+            {
+                return NotFound("Grade not found.");
+            }
+            existingGrade.StudentId = gradeDto.StudentId ?? existingGrade.StudentId;
+            existingGrade.Subject = gradeDto.Subject ?? existingGrade.Subject;
+            existingGrade.GradeType = gradeDto.GradeType;
+            existingGrade.Value = gradeDto.Value ?? existingGrade.Value;
+            existingGrade.UpdatedAt = DateTime.UtcNow;
+            await _gradeService.UpdateGrades(existingGrade);
+            return Ok(existingGrade);
+        }
+        [Authorize(Roles = "Teacher")]
+        [HttpPost("grades/{id}")]
+        public async Task<IActionResult> GetGradeById(int id)
+        {
+            var grade = await _gradeService.GetGradesById(id);
+            if (grade == null)
+            {
+                return NotFound("Grade not found.");
+            }
+            return Ok(grade);
         }
     }
 }

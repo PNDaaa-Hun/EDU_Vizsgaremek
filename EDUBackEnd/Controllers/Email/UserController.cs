@@ -1,7 +1,7 @@
 ﻿using EDUBackEnd.Services.Email;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
-//Send help
+///Email service test controller, can be removed later
 
 namespace EDUBackEnd.Controllers.Email
 {

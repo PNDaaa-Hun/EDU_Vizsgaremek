@@ -201,7 +201,7 @@ namespace EDUBackEnd.Migrations
 
                     MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("Id"));
 
-                    b.Property<int>("SchoolClassId")
+                    b.Property<int?>("SchoolClassId")
                         .HasColumnType("int");
 
                     b.Property<int>("SchoolId")
@@ -287,11 +287,17 @@ namespace EDUBackEnd.Migrations
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("datetime(6)");
 
+                    b.Property<int>("GradeType")
+                        .HasColumnType("int");
+
                     b.Property<string>("StudentId")
                         .HasColumnType("varchar(6)");
 
                     b.Property<string>("Subject")
                         .HasColumnType("longtext");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("datetime(6)");
 
                     b.Property<int?>("Value")
                         .HasMaxLength(5)
@@ -311,9 +317,6 @@ namespace EDUBackEnd.Migrations
                         .HasColumnType("int");
 
                     MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("Id"));
-
-                    b.Property<int>("ActiveStudents")
-                        .HasColumnType("int");
 
                     b.Property<string>("Address")
                         .IsRequired()
@@ -368,6 +371,8 @@ namespace EDUBackEnd.Migrations
                         .HasColumnType("int");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("SchoolId");
 
                     b.ToTable("Students");
                 });
@@ -701,6 +706,17 @@ namespace EDUBackEnd.Migrations
                         .HasForeignKey("StudentId");
 
                     b.Navigation("Student");
+                });
+
+            modelBuilder.Entity("EDUBackEnd.Models.Users.Student", b =>
+                {
+                    b.HasOne("EDUBackEnd.Models.Users.School", "School")
+                        .WithMany()
+                        .HasForeignKey("SchoolId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("School");
                 });
 
             modelBuilder.Entity("EDUBackEnd.Models.Users.Teacher", b =>

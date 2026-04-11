@@ -1,11 +1,11 @@
-﻿using EDUBackEnd.Dtos.Adding;
+﻿using EDUBackEnd.Models.Attachment;
 
 namespace EDUBackEnd.Interfaces.Attachment
 {
     public interface IAttachmentService
     {
         Task<Guid> UploadAsync(IFormFile file);
-        Task<(FileStream Stream, Models.Attachment.Attachment Meta)> DownloadAsync(Guid attachmentId);
+        Task<(Stream Stream, Attachments Meta)> DownloadAsync(Guid id);
         Task DeleteAsync(Guid attachmentId);
     }
 }

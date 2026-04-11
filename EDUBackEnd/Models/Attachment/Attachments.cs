@@ -1,6 +1,6 @@
 ﻿namespace EDUBackEnd.Models.Attachment
 {
-    public class Attachment
+    public class Attachments
     {
         public Guid Id { get; set; }
         public required string OriginalFileName { get; set; }

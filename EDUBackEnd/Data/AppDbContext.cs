@@ -30,7 +30,7 @@ namespace EDUBackEnd.Data
         public DbSet<TimeSlot> TimeSlots { get; set; }
         public DbSet<TeachingRequirement> TeachingRequirements { get; set; }
         public DbSet<ScheduleEntry> ScheduleEntries { get; set; }
-        public DbSet<Models.Attachment.Attachment> Attachments => Set<Models.Attachment.Attachment>();
+        public DbSet<Models.Attachment.Attachments> Attachments => Set<Models.Attachment.Attachments>();
         public DbSet<Message> Messages { get; set; }
         public AppDbContext(ICurrentSchoolService currentSchoolService,
             DbContextOptions options) : base(options)
