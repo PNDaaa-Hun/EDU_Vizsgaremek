@@ -1,4 +1,5 @@
 ﻿using EDUBackEnd.Data;
+using EDUBackEnd.Models.Notificaiton;
 using Microsoft.AspNetCore.SignalR;
 
 namespace EDUBackEnd.Hubs
@@ -52,6 +53,50 @@ namespace EDUBackEnd.Hubs
             await Clients.User(receiverId)
                 .SendAsync("ChatListUpdated");
             await _context.SaveChangesAsync();
+        }
+
+        public async Task SendGroupMessage(string groupName, string message)
+        {
+            var senderId = GetUserId();
+            await Clients.Group(groupName).SendAsync("ReceiveGroupMessage", senderId, message);
+            await _context.Messages.AddAsync(new Models.Chat.Message
+            {
+                SenderId = senderId,
+                ReceiverId = groupName, // Using group name as receiver for group messages
+                Text = message,
+                SentAt = DateTime.UtcNow
+            });
+            await _context.SaveChangesAsync();
+        }
+
+        public async Task JoinGroup(string groupName)
+        {
+            var userId = GetUserId();
+            await Groups.AddToGroupAsync(Context.ConnectionId, groupName);
+            await Clients.Group(groupName).SendAsync("UserJoined", userId);
+        }
+
+        public async Task LeaveGroup(string groupName)
+        {
+            var userId = GetUserId();
+            await Groups.RemoveFromGroupAsync(Context.ConnectionId, groupName);
+            await Clients.Group(groupName).SendAsync("UserLeft", userId);
+        }
+
+        public async Task SendNotification(string receiverId, string title, string message)
+        {
+            var senderId = GetUserId();
+            var notification = new Notifications
+            {
+                SenderId = senderId,
+                UserId = receiverId,
+                Title = title,
+                Message = message,
+                CreatedAt = DateTime.UtcNow
+            };
+            await _context.Notifications.AddAsync(notification);
+            await _context.SaveChangesAsync();
+            await Clients.User(receiverId).SendAsync("ReceiveNotification", senderId, title, message);
         }
 
         public override async Task OnConnectedAsync()

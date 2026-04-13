@@ -2,6 +2,7 @@
 using EDUBackEnd.Interfaces.Timetable.School;
 using EDUBackEnd.Models.BookDomain;
 using EDUBackEnd.Models.Chat;
+using EDUBackEnd.Models.Notificaiton;
 using EDUBackEnd.Models.Timetable;
 using EDUBackEnd.Models.Users;
 using Microsoft.AspNetCore.Identity;
@@ -23,6 +24,7 @@ namespace EDUBackEnd.Data
         public DbSet<School> Schools { get; set; }
 
         public DbSet<Grade> Grades { get; set; }
+        public DbSet<Notifications> Notifications { get; set; }
 
         public DbSet<Book> Books { get; set; }
         public DbSet<Subject> Subjects { get; set; }
