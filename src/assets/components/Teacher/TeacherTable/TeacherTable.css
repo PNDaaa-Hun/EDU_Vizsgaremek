@@ -1,0 +1,121 @@
+
+.calendar {
+  width: 100%;
+  max-width: 1000px;
+  padding: 20px;
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
+.fc-event {
+  font-size: 14px;
+  font-weight: 600;
+  padding: 2px 4px;
+  white-space: normal !important;   /* 🔥 tördelés engedélyezése */
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.fc-timegrid-event {
+  min-height: 30px !important;
+  display: flex;
+  align-items: center;
+}
+
+
+
+.fc {
+  width: 100%;
+  background: rgb(222, 225, 230);
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 4px 12px rgba(50, 37, 103, 0.5);
+  box-sizing: border-box;
+}
+
+.fc-daygrid-body table {
+  width: 100%;
+  table-layout: fixed;
+}
+
+.fc-col-header {
+  background-color: #212946;
+  color: white;
+}
+
+.fc-col-header-cell-cushion {
+  color: #aeb3c3;
+  font-weight: bold;
+}
+
+.fc-button {
+  background-color: #d2dbe0 !important;
+  border: none !important;
+}
+
+.fc-button:hover {
+  background-color: #959da3 !important;
+}
+
+.fc-timegrid-col {
+  background-color: #a7b4c4;
+}
+
+.fc-timegrid-col.fc-day-today {
+  background-color: #e5eff9 !important;
+}
+
+@media (max-width: 768px) {
+
+  .calendar {
+    padding: 10px;
+  }
+
+  .fc {
+    padding: 10px;
+    border-radius: 8px;
+  }
+
+  /* Toolbar mobil */
+  .fc-toolbar {
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .fc-toolbar-title {
+    font-size: 16px;
+    text-align: center;
+    white-space: normal;
+  }
+
+  .fc .fc-timegrid-axis {
+    width: 50px !important;
+  }
+
+  .fc .fc-timegrid-slot-label {
+    font-size: 12px;
+    padding-right: 4px;
+  }
+
+  .fc-button {
+    font-size: 12px !important;
+    padding: 4px 8px !important;
+  }
+
+  .fc-view-harness {
+    overflow-x: auto;
+  }
+
+}
+
+@media (max-width: 480px) {
+
+  .fc-toolbar-title {
+    font-size: 14px;
+  }
+
+  .fc {
+    padding: 6px;
+  }
+
+}

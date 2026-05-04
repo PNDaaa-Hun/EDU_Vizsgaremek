@@ -1,5 +1,26 @@
+.Logo {
+  height: 5vh;
+}
 
-.Logo{
-    width: 50px;
-    height: 35px;
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.custom-navbar {
+  background: linear-gradient(
+    to bottom,
+    #294c72,
+    #0f1f2e
+  );
+  padding: 0;
+}
+
+.custom-navbar .nav-link {
+  color: white !important;
+}
+
+body {
+  padding-top: 70px;
 }

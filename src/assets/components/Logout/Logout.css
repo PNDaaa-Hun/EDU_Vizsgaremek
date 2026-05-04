@@ -1,0 +1,25 @@
+.logoutbutton {
+  background-color: rgb(55, 83, 107);
+  color: white;
+  border: none;
+  border-radius: 10px;
+
+  padding: 10px 20px;     /* 🔥 ez váltja ki a width/height-et */
+  min-width: 140px;
+
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.logoutbutton:hover {
+  background-color: rgb(40, 65, 85);
+}
+
+@media (max-width: 600px) {
+  .logoutbutton {
+    width: 100%;        /* 🔥 teljes szélesség */
+    padding: 12px;
+    font-size: 15px;
+  }
+}

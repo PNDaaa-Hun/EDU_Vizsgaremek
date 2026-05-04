@@ -1,0 +1,88 @@
+.admin-page {
+  min-height: 100vh;
+  background: linear-gradient(
+    to right,
+    #4c78af 0px,
+    #243b56 50px,
+    #f5f5f5 40px,
+    #f5f5f5 calc(100% - 40px),
+    #243b56 calc(100% - 40px),
+    #4c78af 100%
+  );
+}
+
+.admin-container {
+  max-width: 1100px;
+  margin: 20px auto;
+  padding: 10px;
+}
+
+/* =========================
+   TAB BAR
+========================= */
+.admin-tabs {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+  justify-content: center;
+
+  background: #ffffff;
+  padding: 10px;
+  border-radius: 10px 10px 0 0;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+/* =========================
+   TAB BUTTON (KÉKESÍTETT)
+========================= */
+.tab-btn {
+  flex: 1 1 150px;
+  max-width: 200px;
+
+  padding: 10px 15px;
+  border: none;
+
+  background-color: #dbeafe;   /* 🔵 világoskék alap */
+  color: #1e3a8a;
+
+  cursor: pointer;
+  font-weight: bold;
+
+  border-radius: 5px 5px 0 0;
+  transition: 0.2s ease;
+}
+
+.tab-btn:hover {
+  background-color: #bfdbfe;
+}
+
+/* 🔥 AKTÍV TAB */
+.tab-btn.active {
+  background-color: #ffffff;
+  border-bottom: 2px solid #2563eb;
+  color: #2563eb;
+}
+
+/* =========================
+   CONTENT
+========================= */
+.admin-content {
+  padding: 20px;
+  border: 1px solid #ddd;
+  border-top: none;
+
+  border-radius: 0 0 5px 5px;
+  background-color: #ffffff;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+@media (max-width: 600px) {
+  .tab-btn {
+    flex: 1 1 120px;
+    font-size: 14px;
+    padding: 8px;
+  }
+}

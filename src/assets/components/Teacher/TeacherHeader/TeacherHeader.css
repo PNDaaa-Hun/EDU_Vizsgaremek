@@ -1,6 +1,27 @@
+/* LOGO */
+.Logo {
+  height: 5vh;
+}
 
+/* NAVBAR GRADIENT */
+.custom-navbar {
+  background: linear-gradient(
+    to bottom,
+    #294c72,
+    #0f1f2e
+  );
+  padding: 0;
+  
+}
 
-.Logo{
-    width: 50px;
-    height: 35px;
+/* STICKY NAVBAR */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+/* HOGY NE CSÚSSZON RÁ A TARTALOMRA */
+body {
+  padding-top: 70px;
 }

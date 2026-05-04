@@ -1,0 +1,43 @@
+.attendance-buttons {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.attendance-buttons > * {
+  flex: 1;
+  min-width: 60px;
+  max-width: 120px;
+  height: 40px;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  text-align: center;
+}
+
+.attendance-buttons button {
+  background-color: #5b81a5;
+  color: white;
+  transition: 0.2s;
+}
+
+.selected-present {
+  background: #446e45;
+  color: white;
+}
+
+.selected-absent {
+  background: #921c13;
+  color: white;
+}
+
+.selected-late {
+  background: #ff9800;
+  color: white;
+}
+
+.attendance-buttons input {
+  width: 7vw;
+  padding: 5px;
+  box-sizing: border-box;
+}

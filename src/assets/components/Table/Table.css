@@ -1,77 +1,95 @@
-
-.container{
-    flex-shrink: 0;
-}
 .calendar-wrapper {
-  min-height: 450px;
-  position: relative;
-  display: flex;
-  justify-content: flex-end;
+  width: 100%;
+  max-width: 1000px;
+  padding: 20px;
+  margin: 0 auto;
+}
+
+/* A teljes naptár kövesse a wrapper méretét */
+.fc {
+  width: 100% ;
+  background: rgb(222, 225, 230);
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 4px 12px rgba(50, 37, 103, 0.5);
+}
+
+/* A nap fejléc és cellák igazodjanak a szélességhez */
+.fc .fc-col-header-cell,
+.fc .fc-daygrid-day {
+  width: auto ;
+  flex: 1 1 auto;
+}
+
+/* Hogy rugalmas grid-ként viselkedjen */
+.fc-daygrid-body table {
+  width: 100%;
+  table-layout: fixed;
+}
+
+
+.fc-col-header {
+  background-color: #212946;
+  color: white;
+}
+
+.fc-button {
+  background-color: #d2dbe0 ;
+  border: none;
+}
+
+.fc-button:hover {
+  background-color: #959da3;
+}
+
+.fc-col-header-cell-cushion {
+  color: #aeb3c3;
+  font-weight: bold;
+}
+
+.fc-timegrid-col {
+  background-color: #a7b4c4;
   
 }
 
-.react-calendar {
-    width: 850px;        
-    max-width: 100%;
-    background-color: #fff;
-    margin-left: 1px;  
-    margin-right: 0;
-    
+.fc-timegrid-col.fc-day-today {
+  background-color: #e5eff9 !important;
 }
 
-.react-calendar__tile {
-    padding: 6px; 
-    height: 80px; 
+@media (max-width: 768px) {
+  .calendar-wrapper {
+    padding: 5px;
+  }
+
+  .fc {
+    padding: 0; /* minimalizáljuk, hogy ne csússzon ki */
+  }
+
+  .fc-toolbar-title {
+    font-size: 14px;
     text-align: center;
-    line-height: 1.5;
-    border: 0;
-    border-radius: 6px;
-    margin: 5px;
+    white-space: normal; /* sortörés engedélyezése mobilon */
+  }
+
+  .fc .fc-timegrid-axis {
+    width: 50px !important;
+  }
+
+  .fc .fc-timegrid-slot-label {
+    font-size: 12px;
+    padding-right: 4px;
+  }
+
+  /* Toolbar gombok kisebbek */
+  .fc-button {
+    font-size: 12px;
+    padding: 2px 6px;
+  }
 }
 
-.react-calendar__tile--active {
-    background: rgb(118, 119, 121); 
-    color: white;
-    border-radius: 4px;
-}
 
-.react-calendar__tile:hover{
-    background-color: rgb(118, 119, 121);
-}
 
-.day-schedule {
-  display: flex;
-  flex-direction: column;
-  margin-top: 10px;
-  background: #f7f7f7;
-  padding: 20px;
-  border-radius: 12px;
-  margin-top: -40px;
-}
 
-.hours-container {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
 
-.hour-block {
-  display: flex;
-  padding: 10px;
-  background: white;
-  border-radius: 8px;
-  border: 1px solid #ddd;
-}
 
-button{
-    width: 8vw;
-    height: 4vh;
-    background-color: rgb(163, 162, 162);
-    border: 1px solid rgb(53, 52, 52);
-    border-radius: 30px;
-}
-
-button:hover{
-    background-color: rgb(105, 105, 105);
-}
 

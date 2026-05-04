@@ -1,0 +1,59 @@
+
+.examget-all {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    flex-wrap: wrap;              /* fontos! */
+    gap: 40px;
+    padding: 40px;
+}
+
+h2{
+    text-align: center;
+}
+
+.examssign {
+    width: 300px;                 /* fixebb, stabilabb */
+    max-width: 90%;
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    gap: 15px;
+    border: 2px solid rgb(219, 219, 219);
+    border-radius: 15px;
+    padding: 20px;
+}
+
+.addexams {
+    border: 2px solid rgb(35, 35, 51);
+    border-radius: 10px;
+    background-color: rgb(63, 70, 100);
+    color: white;
+    width: 120px;
+    height: 40px;
+    cursor: pointer;
+}
+
+.addexams:hover{
+    background-color: rgb(46, 51, 73);
+}
+
+@media (max-width: 768px) {
+
+    .examget-all {
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+    }
+
+    .examssign {
+        width: 90%;
+    }
+
+    .addexams {
+        width: 100%;
+        height: 45px;
+        font-size: 16px;
+    }
+
+}

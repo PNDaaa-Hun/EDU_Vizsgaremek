@@ -1,37 +1,71 @@
 import './TeacherHeader.css';
+import 'bootstrap/dist/css/bootstrap.min.css';
+import 'bootstrap/dist/js/bootstrap.bundle.min.js';
 
-function TeacherHeader(){
-    return <>
-    <nav className="navbar navbar-expand-lg navbar-dark bg-dark">
+import { Link, useNavigate } from "react-router-dom";
+import { useAuth } from "../../auth/AuthContext";
+
+function TeacherHeader() {
+
+  const { logout } = useAuth();
+  const navigate = useNavigate();
+
+  const handleLogout = () => {
+    logout();
+    navigate("/");
+  };
+
+  return (
+    <nav className="navbar navbar-expand-lg navbar-dark custom-navbar">
       <div className="container-fluid">
 
-        <a className="navbar-brand" href="/">
-          <img 
-            className='Logo'
-            src="/logo.png" 
-            alt="EDU Logo"
-          />
-        </a>
+        {/* LOGO */}
+        <Link className="navbar-brand" to="/teacher">
+          <img className="Logo" src="/logo.png" alt="EDU Logo" />
+        </Link>
 
-        <button 
-          className="navbar-toggler" 
-          type="button" 
-          data-bs-toggle="collapse" 
+        {/* MOBIL GOMB */}
+        <button
+          className="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
           data-bs-target="#navbarNav"
         >
           <span className="navbar-toggler-icon"></span>
         </button>
 
+        {/* NAV */}
         <div className="collapse navbar-collapse" id="navbarNav">
           <ul className="navbar-nav ms-auto">
+
             <li className="nav-item">
-              <a className="nav-link active" href="#">Főoldal</a>
+              <Link className="nav-link text-white" to="/teacher">
+                Főoldal
+              </Link>
             </li>
-            </ul>
+
+            <li className="nav-item">
+              <Link className="nav-link text-white" to="/onlinebooks">
+                Online könyvek
+              </Link>
+            </li>
+
+            <li className="nav-item">
+              <span
+                className="nav-link"
+                style={{ cursor: "pointer" }}
+                onClick={handleLogout}
+              >
+                Kijelentkezés
+              </span>
+            </li>
+
+          </ul>
         </div>
-        </div>
-        </nav>
-    </>
+
+      </div>
+    </nav>
+  );
 }
 
 export default TeacherHeader;

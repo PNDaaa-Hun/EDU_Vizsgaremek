@@ -1,0 +1,58 @@
+.open-file-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+/* lebegő lista a gomb mellett */
+.file-list {
+  position: absolute;
+  left: 50px;          /* 📎 gomb mellett */
+  bottom: 0;
+
+  width: 220px;
+  max-height: 120px;
+  overflow-y: auto;
+
+  background: #f4f6f8;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 6px;
+}
+
+/* egy sor = fix magasság */
+.selected-file {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  height: 32px;        /* ⬅️ fix */
+  padding: 0 6px;
+  margin-bottom: 4px;
+
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-size: 12px;
+}
+
+/* fájlnév nem nyújtja */
+.file-name {
+  flex: 1;
+  margin-right: 6px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.removefile {
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  width: 2vw;
+
+}
+
+#openfile-file{
+  width: 4vw;
+  height: 5vh;
+}

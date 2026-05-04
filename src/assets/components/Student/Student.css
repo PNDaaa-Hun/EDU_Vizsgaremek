@@ -1,23 +1,158 @@
 
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  width: 100%;
+}
+
+* {
+  box-sizing: border-box;
+}
+
 .student-layout {
     display: flex;
-    flex-direction: row;    
-    align-items: flex-start;
-    border: 1px solid gray;
-    min-height: calc(100vh - 50px); 
+    flex-direction: row;
+    width: 100%;              
+    min-height: calc(100vh - 60px);  
+    margin: 0;
+    padding: 0;
+}
+
+.side-menu {
+    width: 250px;             
+    min-height: 100%;
+    background-color: #f5f5f5;
+    border-right: 1px solid #ddd;
+    padding: 20px 10px;
+}
+
+.main-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+    background-color: #fff;
+    min-height: 100%;
+    position: relative;     
+}
+
+.main-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+    background-color: #fff;
+    min-height: 100%;
+    position: relative;
+    overflow: hidden; /* MOST már maradhat */
+}
+
+/* FELSŐ KÖR */
+.main-content::before {
+    content: "";
+    position: absolute;
+    top: 50px;
+    right: -150px;
+    width: 500px;
+    height: 500px;
+    background: #133546;
+    border-radius: 50%;
+    opacity: 0.4;
+    z-index: 0;
+}
+
+/* ALSÓ KÖR */
+.main-content::after {
+    content: "";
+    position: absolute;
+    bottom: -150px;
+    left: -150px;
+    width: 600px;
+    height: 600px;
+    background: #133546;
+    border-radius: 50%;
+    opacity: 0.4;
+    z-index: 0;
+}
+
+/* Tartalom mindig előtte */
+.main-content > * {
+    position: relative;
+    z-index: 1;
 }
 
 
-.main-content {
-    flex: 1;                
-    display: flex;
-    flex-direction: column; 
-    gap: 20px;              
-    height: 100%; 
-    gap: 80px;
+.main-content > *:not(.background-circle, .background-circl) {
+    position: relative;
+    z-index: 1;              /* tartalom előrébb */
 }
 
 .textfiles {
+    width: 100%;
+    margin-top: 20px;
     margin-bottom: auto;
-    width: 100%; 
+}
+
+.mobile-menu-btn {
+  display: none;
+}
+
+.side-wrapper {
+  display: block;
+}
+
+
+@media (max-width: 768px) {
+
+  .student-layout {
+    flex-direction: column;
+  }
+
+  /* GOMB látható */
+  .mobile-menu-btn {
+    display: block;
+    background: #263B4A;
+    color: white;
+    border: none;
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 16px;
+  }
+
+  /* SideMenu alapból rejtve */
+  .side-wrapper {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease;
+  }
+
+  /* Ha open */
+  .side-wrapper.open {
+    max-height: 500px;
+  }
+
+  /* SideMenu szélesség */
+  .conmen {
+    width: 100%;
+    height: auto;
+  }
+
+  .main-content {
+    width: 100%;
+  }
+
+  .main-content::before {
+    width: 250px;
+    height: 250px;
+    right: -80px;
+    top: 20px;
+  }
+
+  .main-content::after {
+    width: 300px;
+    height: 300px;
+    left: -100px;
+    bottom: -100px;
+  }
 }

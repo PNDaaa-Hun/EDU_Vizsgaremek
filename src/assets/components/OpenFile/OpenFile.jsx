@@ -1,17 +1,47 @@
-import { useState } from 'react';
-import './OpenFile.css';
+import { useRef } from "react";
+import './OpenFile.css'
 
-function OpenFile(){
-    const [file, setFile] = useState();
-    function getfile(event){
-        setFile(URL.createObjectURL(event.target.files[0]))
-    }
+function OpenFile({ selectedFiles, setSelectedFiles }) {
+  const inputRef = useRef();
 
+  const handleChange = (e) => {
+    const files = Array.from(e.target.files).map(file => ({
+      file,
+      url: URL.createObjectURL(file)
+    }));
+
+    setSelectedFiles(prev => [...prev, ...files]);
+    e.target.value = "";
+  };
+
+  const removeFile = (index) => {
+    URL.revokeObjectURL(selectedFiles[index].url);
+    setSelectedFiles(prev => prev.filter((_, i) => i !== index));
+  };
+
+  return (
     <>
-    <div>
-        <input type="file" onChange={getfile} />
-        <img src={file}/>
-    </div>
+      <input
+        type="file"
+        hidden
+        multiple
+        ref={inputRef}
+        onChange={handleChange}
+      />
+
+      <button id="openfile-file" onClick={() => inputRef.current.click()}>
+  📎
+</button>
+
+
+      {selectedFiles.map((f, i) => (
+        <div key={i}>
+          {f.file.name}
+          <button onClick={() => removeFile(i)}>🗑️</button>
+        </div>
+      ))}
     </>
+  );
 }
+
 export default OpenFile;

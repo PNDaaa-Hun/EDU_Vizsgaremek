@@ -1,0 +1,51 @@
+
+.collage-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    border: 2px solid #9da4bc;
+    border-radius: 15px;
+    width: 60vw;
+    height: 90vh;
+    margin: auto;
+    margin-top: 10px;
+    padding: 30px;
+    background-color: #c8cfde;
+}
+
+.container-input {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 50px;
+    
+}
+
+.container-input input{
+    width: 30vw;
+    height: 5vh;
+    border: 2px solid rgb(197, 198, 202);
+    border-radius: 10px;
+}
+
+.container-input button{
+    border: 2px solid rgb(43, 51, 61);
+    border-radius: 10px;
+    background-color: rgb(48, 57, 72);
+    color: white;
+    width: 8vw;
+    height: 5vh;
+}
+
+.container-input button:hover{
+    background-color: rgb(34, 40, 51);
+}
+
+.con-text{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+}
+

@@ -1,0 +1,49 @@
+.wrapper{
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;   
+    align-items: center;
+    gap: 20px;
+}
+
+.getallclasses {
+    display: flex;
+    justify-content: flex-start;
+    flex-direction: column;
+    gap: 20px;
+    border: 2px solid gray;
+    border-radius: 15px;
+    width: 50vw;
+    height: 70vh;   
+    padding: 50px;
+    background-color: rgb(217, 233, 252);
+}
+
+.class{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 100px;
+}
+
+.addclasses{
+    background-color: rgb(55, 55, 99);
+    border: 2px solid rgb(45, 45, 78);
+    color: white;
+    border-radius: 10px;
+    width: 150px;
+    height: 45px;
+    cursor: pointer;
+}
+
+.addclasses:hover{
+   background-color: rgb(40, 40, 70); 
+   border: 2px solid rgb(35, 35, 61);
+}
+
+.class select{
+    height: 4vh;
+    width: 45vw;
+    background-color: white;
+}

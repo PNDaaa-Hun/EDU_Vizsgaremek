@@ -1,0 +1,55 @@
+.teacher-container{
+    display: flex;
+    
+}
+
+.main-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+    background-color: #fff;
+    min-height: 100%;
+    position: relative;
+    overflow: hidden; /* MOST már maradhat */
+}
+
+/* FELSŐ KÖR */
+.main-content::before {
+    content: "";
+    position: absolute;
+    top: 50px;
+    right: -150px;
+    width: 500px;
+    height: 500px;
+    background: #133546;
+    border-radius: 50%;
+    opacity: 0.4;
+    z-index: 0;
+}
+
+/* ALSÓ KÖR */
+.main-content::after {
+    content: "";
+    position: absolute;
+    bottom: -150px;
+    left: -150px;
+    width: 600px;
+    height: 600px;
+    background: #133546;
+    border-radius: 50%;
+    opacity: 0.4;
+    z-index: 0;
+}
+
+/* Tartalom mindig előtte */
+.main-content > * {
+    position: relative;
+    z-index: 1;
+}
+
+
+.main-content > *:not(.background-circle, .background-circl) {
+    position: relative;
+    z-index: 1;              /* tartalom előrébb */
+}

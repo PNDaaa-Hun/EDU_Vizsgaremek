@@ -1,0 +1,26 @@
+.grade-buttons {
+  display: flex;
+  gap: 5px;
+  margin-top: 5px;
+}
+
+.grade-btn {
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+  background: #ddd;
+  transition: background 0.2s;
+}
+
+.grade-btn.selected {
+  background: #4c74af;
+  color: white;
+}
+
+.grade-btn:hover {
+  background: #3f5c8b;
+  color: white;
+}

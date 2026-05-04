@@ -1,0 +1,97 @@
+/* =========================
+   CONTAINER
+========================= */
+
+.add-student {
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    gap: 15px;
+    padding: 20px;
+    width: 100%;
+    max-width: 500px;
+}
+
+
+/* =========================
+   INPUT
+========================= */
+
+.add-student input {
+    width: 100%;
+    max-width: 400px;
+    height: 42px;
+    border: 2px solid grey;
+    border-radius: 5px;
+    padding: 0 10px;
+    font-size: 16px;
+    box-sizing: border-box;
+}
+
+
+/* =========================
+   BUTTON
+========================= */
+
+.savedata {
+    border: none;
+    border-radius: 7px;
+    background-color: rgb(69, 88, 115);
+    color: white;
+    padding: 12px 20px;
+    min-width: 160px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.savedata:hover {
+    background-color: rgb(52, 68, 90);
+}
+
+
+/* =========================
+   TABLET
+========================= */
+
+@media (max-width: 768px) {
+
+    .add-student {
+        max-width: 90%;
+        padding: 15px;
+    }
+
+    .add-student input {
+        max-width: 100%;
+    }
+
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 480px) {
+
+    .add-student {
+        width: 100%;
+        padding: 10px;
+        gap: 12px;
+    }
+
+    .add-student input {
+        height: 40px;
+        font-size: 14px;
+    }
+
+    .savedata {
+        width: 100%;
+        max-width: 250px;
+        font-size: 14px;
+        padding: 12px;
+    }
+
+}

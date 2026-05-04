@@ -1,0 +1,11 @@
+.chat-files{
+    display: flex;
+    flex-direction: row;
+}
+
+.classes-files{
+    display: flex;  
+    align-items: flex-start;
+    justify-content: flex-end;
+    
+}

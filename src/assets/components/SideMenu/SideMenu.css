@@ -1,24 +1,25 @@
 
 #cs{
-    background-color: rgb(208, 213, 213);
+    background-color: #263B4A;
     border: 0;
-    border-radius: 10px;
-    width: 20vw;
+    border-radius: 22px;
+    width: 1000px;
+    height: 35px;
+    color: white;
 
 }
-
-.conmen{
+ 
+.conmen {
     display: flex;
     justify-content: flex-start;
     flex-direction: column;
-    border: 1px solid rgb(175, 172, 172);
+    border: 1px solid rgb(184, 174, 227);
     border-radius: 5px;
     margin: 3px;
-    margin-left: 10px;
-    width: 20vw;
-    height: 90vh;
-    gap: 20px;
-    
+    width: 500px;
+    height: 98vh; 
+    gap: 30px;
+    background-color: #E9ECF5;
 }
 
 .lists {
@@ -48,3 +49,16 @@ a:visited {
   background-color: transparent;
   text-decoration: underline;
 }
+
+
+@media (max-width: 768px) {
+  .conmen {
+    width: 100%;
+    height: auto;
+  }
+
+  #cs {
+    width: 100%;
+  }
+}
+
