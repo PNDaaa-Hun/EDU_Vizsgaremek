@@ -58,7 +58,8 @@ namespace EDUBackEnd.Test.ServiceTests
             {
                 Email = "test@example.com",
                 UserName = "TestUser",
-                SchoolId = 1 // Match the ID from GetDbContext
+                SchoolId = 1, // Match the ID from GetDbContext
+                ClassId = 1
             };
             context.Users.Add(user);
             await context.SaveChangesAsync();
@@ -91,7 +92,8 @@ namespace EDUBackEnd.Test.ServiceTests
             {
                 Email = "test@example.com",
                 ResetPasswordToken = validToken,
-                PasswordResetTokenExpiry = DateTime.UtcNow.AddMinutes(30)
+                PasswordResetTokenExpiry = DateTime.UtcNow.AddMinutes(30),
+                ClassId = 1,
             };
             context.Users.Add(user);
             await context.SaveChangesAsync();
@@ -119,7 +121,8 @@ namespace EDUBackEnd.Test.ServiceTests
             var user = new Models.Users.User
             {
                 ResetPasswordToken = expiredToken,
-                PasswordResetTokenExpiry = DateTime.UtcNow.AddMinutes(-10) // 10 mins ago
+                PasswordResetTokenExpiry = DateTime.UtcNow.AddMinutes(-10), // 10 mins ago
+                ClassId = 1,
             };
             context.Users.Add(user);
             await context.SaveChangesAsync();

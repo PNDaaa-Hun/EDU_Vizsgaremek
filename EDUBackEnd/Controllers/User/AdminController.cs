@@ -1,28 +1,31 @@
-﻿using EDUBackEnd.Interfaces.User;
+﻿using EDUBackEnd.Dtos.Adding;
+using EDUBackEnd.Dtos.Update;
+using EDUBackEnd.Interfaces.User;
 using EDUBackEnd.Models.Users;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
-using EDUBackEnd.Dtos.Adding;
 using Microsoft.EntityFrameworkCore;
 using Org.BouncyCastle.Crypto.Generators;
+using System.Security.Claims;
 using System.Threading.Tasks;
-using EDUBackEnd.Dtos.Update;
-using Microsoft.AspNetCore.Authorization;
 
 namespace EDUBackEnd.Controllers.User
 {
-    
+
     [Route("api/[controller]")]
     [ApiController]
     [Authorize(Roles = "Admin")]
     public class AdminController : ControllerBase
     {
         private readonly IAdminService _adminService;
-        public AdminController(IAdminService adminService)
+        private readonly IUserService _userService;
+        public AdminController(IAdminService adminService, IUserService userService)
         {
             _adminService = adminService;
+            _userService = userService;
         }
-       
+
         [HttpGet("admins")]
         public async Task<IActionResult> GetAdminsAsnyc()
         {
@@ -199,9 +202,13 @@ namespace EDUBackEnd.Controllers.User
             {
                 return NotFound("Student not found");
             }
-            existingStudent.FirstName = updatedStudent!.FirstName!;
-            existingStudent.LastName = updatedStudent.LastName!;
+            existingStudent.FirstName = updatedStudent!.FirstName! ?? existingStudent.FirstName;
+            existingStudent.LastName = updatedStudent.LastName! ?? existingStudent.LastName!;
+            existingStudent.MiddleName = updatedStudent.MiddleName! ?? existingStudent.MiddleName;
             existingStudent.SchoolId = updatedStudent.SchoolId;
+            existingStudent.GradeId = updatedStudent.GradeId ?? existingStudent.GradeId;
+            existingStudent.IsAbsence = updatedStudent.IsAbsence;
+            existingStudent.SchoolClassId = updatedStudent.SchoolClassId ?? existingStudent.SchoolClassId;
             await _adminService.UpdateStudentAsync(existingStudent);
             return Ok();
         }
@@ -213,8 +220,9 @@ namespace EDUBackEnd.Controllers.User
             {
                 return NotFound("Teacher not found");
             }
-            existingTeacher.FirstName = updatedTeacher.FirstName!;
-            existingTeacher.LastName = updatedTeacher.LastName!;
+            existingTeacher.FirstName = updatedTeacher.FirstName! ?? existingTeacher.FirstName;
+            existingTeacher.LastName = updatedTeacher.LastName! ?? existingTeacher.LastName;
+            existingTeacher.MiddleName = updatedTeacher.MiddleName! ?? existingTeacher.MiddleName;
             existingTeacher.SchoolId = updatedTeacher.SchoolId;
             await _adminService.UpdateTeacherAsync(existingTeacher);
             return Ok();
@@ -227,23 +235,81 @@ namespace EDUBackEnd.Controllers.User
             {
                 return NotFound("Admin not found");
             }
-            existingAdmin.FirstName = updatedAdmin!.FirstName!;
-            existingAdmin.LastName = updatedAdmin.LastName!;
+            existingAdmin.FirstName = updatedAdmin!.FirstName! ?? existingAdmin.FirstName;
+            existingAdmin.LastName = updatedAdmin.LastName! ?? existingAdmin.LastName;
+            existingAdmin.MiddleName = updatedAdmin.MiddleName! ?? existingAdmin.MiddleName;
             existingAdmin.SchoolId = updatedAdmin.SchoolId;
             await _adminService.UpdateAdminAsync(existingAdmin);
             return Ok();
         }
         [HttpPut("schools/{id}")]
-        public async Task<IActionResult> UpdateSchoolAsync(int id,[FromBody] UpdateSchoolDto? updateSchoolDto)
+        public async Task<IActionResult> UpdateSchoolAsync(int id, [FromBody] UpdateSchoolDto? updateSchoolDto)
         {
             var existingSchool = await _adminService.GetSchoolByIdAsync(id);
             if (existingSchool == null)
             {
                 return NotFound("School not found");
             }
-            existingSchool.Name = updateSchoolDto!.Name!;
+            existingSchool.Name = updateSchoolDto!.Name! ?? existingSchool.Name;
             await _adminService.UpdateSchoolAsync(existingSchool);
+            return Ok();
+        }
+
+        [HttpPost("address")]
+        public async Task<IActionResult> AddAddressAsync(AddAddressDto addAddressDto)
+        {
+            string? userId = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+            if (userId == null)
+            {
+                return Unauthorized("User not found.");
+            }
+            Address address = new Address
+            {
+                Street = addAddressDto.Street,
+                City = addAddressDto.City,
+                State = addAddressDto.State,
+                ZipCode = addAddressDto.ZipCode,
+                HouseNumber = addAddressDto.HouseNumber
+            };
+            await _userService.AddAddressAsync(address, userId);
+            return Ok();
+        }
+        [HttpGet("address/{id}")]
+        public async Task<IActionResult> GetAddressByIdAsync(int id)
+        {
+            var address = await _userService.GetAddressByIdAsync(id);
+            return Ok(address);
+        }
+        [HttpGet("addresses")]
+        public async Task<IActionResult> GetAddresses()
+        {
+            var addresses = await _userService.GetAddresses();
+            return Ok(addresses);
+        }
+        [HttpPut("address/{addressId}")]
+        public async Task<IActionResult> UpdateAddressAsync(UpdateAddressDto addressDto, int addressId, string userId)
+        {
+            var existingAddress = await _userService.GetAddressByIdAsync(addressId);
+            if (existingAddress == null)
+            {
+                return NotFound("Address not found.");
+            }
+            existingAddress.State = addressDto.State ?? existingAddress.State;
+            existingAddress.City = addressDto.City ?? existingAddress.City;
+            existingAddress.Street = addressDto.Street ?? existingAddress.Street;
+            existingAddress.ZipCode = addressDto.ZipCode ?? existingAddress.ZipCode;
+            existingAddress.HouseNumber = addressDto.HouseNumber ?? existingAddress.HouseNumber;
+
+            var student = await _adminService.GetStudentByIdAsync(userId);
+            if (student != null)
+            {
+                student.AddressId = addressId; // Link the student to the address
+                await _adminService.UpdateStudentAsync(student);
+            }
+
+            await _userService.UpdateAddressAsync(existingAddress);
             return Ok();
         }
     }
 }
+

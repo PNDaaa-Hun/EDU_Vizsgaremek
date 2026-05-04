@@ -1,4 +1,5 @@
 ﻿using EDUBackEnd.Data;
+using EDUBackEnd.Dtos.Update;
 using EDUBackEnd.Models.Timetable;
 using Microsoft.EntityFrameworkCore;
 using Xunit.Sdk;
@@ -50,17 +51,13 @@ namespace EDUBackEnd.Services.Timetable
         {
             return await _context.ScheduleEntries
                 .Where(e => e.SchoolClassId == schoolClassId)
-                .Include(e => e.Teacher)
-                .Include(e => e.Subject)
-                .Include(e => e.TimeSlot)
-                .AsNoTracking()
                 .ToListAsync();
         }
-        public async Task<List<ScheduleEntry>> GetClassScheduleAsyncById(int schoolClassId)
+        public async Task<List<ScheduleEntry>> GetTeacherScheduleAsync(int teacherId)
         {
             return await _context.ScheduleEntries
-                .Where(e => e.SchoolClassId == schoolClassId)
-                .Include(e => e.Teacher)
+                .Where(e => e.TeacherId == teacherId)
+                .Include(e => e.SchoolClass)
                 .Include(e => e.Subject)
                 .Include(e => e.TimeSlot)
                 .AsNoTracking()
@@ -76,6 +73,21 @@ namespace EDUBackEnd.Services.Timetable
 
             _context.ScheduleEntries.Remove(entry);
             await _context.SaveChangesAsync();
+        }
+        public async Task UpdateEntryAsync(ScheduleEntry scheduleEntry)
+        {
+            if (scheduleEntry is null)
+                throw new Exception("Schedule entry cannot be null.");
+            _context.ScheduleEntries.Update(scheduleEntry);
+            await _context.SaveChangesAsync();
+        }
+        public async Task<ScheduleEntry> GetEntryByIdAsync(int scheduleEntryId)
+        {
+            ScheduleEntry entry = await _context.ScheduleEntries
+                .FirstOrDefaultAsync(e => e.Id == scheduleEntryId);
+            if (entry == null)
+                throw new Exception("Schedule entry not found.");
+            return entry;
         }
     }
 }

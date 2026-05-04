@@ -9,5 +9,6 @@
         public required string Password { get; set; }
         public required string Phone { get; set; }
         public required int SchoolId { get; set; }
+        public int? ClassId { get; set; }
     }
 }

@@ -7,5 +7,8 @@ namespace EDUBackEnd.Models.Timetable
         public int Id { get; set; }
         public required string Name { get; set; }
         public int SchoolId { get ; set ; }
+        public DateTime CreatedAt { get; set; }
+        public DateTime UpdatedAt { get; set; }
+        
     }
 }

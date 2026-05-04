@@ -8,10 +8,9 @@ namespace EDUBackEnd.Dtos.Update
         public string? FirstName { get; set; }
         public string? MiddleName { get; set; }
         public string? LastName { get; set; }
-        [EmailAddress]
-        public string? Email { get; set; }
-        [Phone, MaxLength(12)]
-        public string? PhoneNumber { get; set; }
         public required int SchoolId { get; set; }
+        public int? GradeId { get; set; }
+        public bool IsAbsence { get; set; }
+        public int? SchoolClassId { get; set; }
     }
 }

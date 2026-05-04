@@ -40,7 +40,8 @@ namespace EDUBackEnd.Tests.Services.Auth
                 Id = Guid.NewGuid().ToString(),
                 UserName = "testuser",
                 Email = "test@example.com",
-                SchoolId = 10
+                SchoolId = 10,
+                ClassId= 1
             };
 
             var roles = new List<string> { "Student", "Admin" };

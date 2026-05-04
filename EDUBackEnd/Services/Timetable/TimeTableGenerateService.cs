@@ -73,7 +73,7 @@ namespace EDUBackEnd.Services.Timetable
                                 SchoolClassId = req.SchoolClassId.Value,
                                 SubjectId = req.SubjectId,
                                 TeacherId = req.TeacherId,
-                                TimeSlotId = slot.Id
+                                TimeSlotId = slot.Id,
                             };
 
                             _context.ScheduleEntries.Add(entry);

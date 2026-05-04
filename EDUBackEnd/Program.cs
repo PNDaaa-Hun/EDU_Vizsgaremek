@@ -40,13 +40,17 @@ builder.Services.AddCors(options =>
 {
     options.AddPolicy(name: MyAllowSpecificOrigins, policy =>
     {
-        policy.WithOrigins("http://localhost:5173")
+        policy.WithOrigins("http://localhost:5173", "http://localhost:5174")
         .AllowAnyHeader()
         .AllowAnyMethod();
     });
 });
 
-builder.Services.AddControllers();
+builder.Services.AddControllers()
+    .AddJsonOptions(opt =>
+    {
+        opt.JsonSerializerOptions.ReferenceHandler = System.Text.Json.Serialization.ReferenceHandler.IgnoreCycles;
+    });
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen(c =>
 {
@@ -177,7 +181,9 @@ builder.Services.AddScoped<IBookService, BookService>();
 builder.Services.AddScoped<ITokenService, TokenService>();
 builder.Services.AddScoped<IAttachmentService, AttachmentService>();
 builder.Services.AddScoped<ICurrentSchoolService, CurrentSchoolService>();
-builder.Services.AddScoped<IModelCacheKeyFactory,SchoolModelCacheKeyFactory>();
+builder.Services.AddScoped<IModelCacheKeyFactory, SchoolModelCacheKeyFactory>();
+builder.Services.AddScoped<IGradeService, GradeService>();
+builder.Services.AddScoped<IUserService,UserService>();
 builder.Services.AddScoped<TimeTableGenerateService>();
 builder.Services.AddScoped<ScheduleService>();
 builder.Services.AddScoped<SchoolSetupService>();
@@ -206,7 +212,6 @@ app.UseHttpsRedirection();
 
 app.UseCors(MyAllowSpecificOrigins);
 
-app.UseCors("AllowAll");
 
 app.UseDefaultFiles();
 app.UseStaticFiles();
@@ -214,6 +219,8 @@ app.UseStaticFiles();
 app.UseRateLimiter();
 
 app.UseRouting();
+
+app.UseDeveloperExceptionPage();
 
 app.UseAuthentication();
 app.UseAuthorization();

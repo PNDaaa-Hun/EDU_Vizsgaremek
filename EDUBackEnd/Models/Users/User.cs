@@ -7,15 +7,16 @@ namespace EDUBackEnd.Models.Users
     public class User : IdentityUser
     {
         public Teacher? Teacher { get; set; }
-        [ForeignKey("Teacher")]
+        [ForeignKey("Teachers")]
         public int? TeacherId { get; set; }
         public Admin? Admin { get; set; }
-        [ForeignKey("Admin")]
+        [ForeignKey("Admins")]
         public int? AdminId { get; set; }
         public Student? Student { get; set; }
-        [ForeignKey("Student")]
+        [ForeignKey("Students")]
         public string? StudentId { get; set; }
-
+        public School? School { get; set; }
+        [ForeignKey("Schools")]
         public int SchoolId { get; set; }
 
         public TwoFactorMethod TwoFactorMethod { get; set; }
@@ -23,5 +24,9 @@ namespace EDUBackEnd.Models.Users
 
         public DateTime? PasswordResetTokenExpiry { get; set; }
         public bool IsOnline { get; set; }
+        public Address? Address { get; set; }
+        [ForeignKey("Addresses")]
+        public int? AddressId { get; set; }
+        public int? ClassId { get; set; }
     }
 }

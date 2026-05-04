@@ -90,11 +90,16 @@ namespace EDUBackEnd.Migrations
 
                     MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("Id"));
 
+                    b.Property<int?>("EventId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("FileUrl")
+                        .HasColumnType("longtext");
+
                     b.Property<bool>("IsSeen")
                         .HasColumnType("tinyint(1)");
 
                     b.Property<string>("ReceiverId")
-                        .IsRequired()
                         .HasColumnType("longtext");
 
                     b.Property<string>("SenderId")
@@ -136,6 +141,10 @@ namespace EDUBackEnd.Migrations
                         .IsRequired()
                         .HasColumnType("longtext");
 
+                    b.Property<string>("SenderId")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
                     b.Property<string>("Title")
                         .IsRequired()
                         .HasColumnType("longtext");
@@ -160,6 +169,18 @@ namespace EDUBackEnd.Migrations
 
                     MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("Id"));
 
+                    b.Property<bool>("IsCancelled")
+                        .HasColumnType("tinyint(1)");
+
+                    b.Property<bool>("IsExam")
+                        .HasColumnType("tinyint(1)");
+
+                    b.Property<bool>("IsTeacherAbsence")
+                        .HasColumnType("tinyint(1)");
+
+                    b.Property<int?>("ReplaceTeacherId")
+                        .HasColumnType("int");
+
                     b.Property<int>("SchoolClassId")
                         .HasColumnType("int");
 
@@ -176,6 +197,8 @@ namespace EDUBackEnd.Migrations
                         .HasColumnType("int");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("ReplaceTeacherId");
 
                     b.HasIndex("SchoolClassId");
 
@@ -200,12 +223,18 @@ namespace EDUBackEnd.Migrations
 
                     MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("Id"));
 
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime(6)");
+
                     b.Property<string>("Name")
                         .IsRequired()
                         .HasColumnType("longtext");
 
                     b.Property<int>("SchoolId")
                         .HasColumnType("int");
+
+                    b.Property<DateTime>("UpdatedAt")
+                        .HasColumnType("datetime(6)");
 
                     b.HasKey("Id");
 
@@ -288,6 +317,39 @@ namespace EDUBackEnd.Migrations
                     b.ToTable("TimeSlots");
                 });
 
+            modelBuilder.Entity("EDUBackEnd.Models.Users.Address", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("City")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.Property<string>("HouseNumber")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.Property<string>("State")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.Property<string>("Street")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.Property<string>("ZipCode")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Addresses");
+                });
+
             modelBuilder.Entity("EDUBackEnd.Models.Users.Admin", b =>
                 {
                     b.Property<int>("Id")
@@ -295,6 +357,9 @@ namespace EDUBackEnd.Migrations
                         .HasColumnType("int");
 
                     MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int?>("AddressId")
+                        .HasColumnType("int");
 
                     b.Property<string>("FirstName")
                         .IsRequired()
@@ -311,6 +376,8 @@ namespace EDUBackEnd.Migrations
                         .HasColumnType("int");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("AddressId");
 
                     b.ToTable("Admins");
                 });
@@ -332,8 +399,8 @@ namespace EDUBackEnd.Migrations
                     b.Property<string>("StudentId")
                         .HasColumnType("varchar(6)");
 
-                    b.Property<string>("Subject")
-                        .HasColumnType("longtext");
+                    b.Property<int?>("SubjectId")
+                        .HasColumnType("int");
 
                     b.Property<DateTime?>("UpdatedAt")
                         .HasColumnType("datetime(6)");
@@ -345,6 +412,8 @@ namespace EDUBackEnd.Migrations
                     b.HasKey("Id");
 
                     b.HasIndex("StudentId");
+
+                    b.HasIndex("SubjectId");
 
                     b.ToTable("Grades");
                 });
@@ -392,12 +461,18 @@ namespace EDUBackEnd.Migrations
                         .HasMaxLength(6)
                         .HasColumnType("varchar(6)");
 
+                    b.Property<int?>("AddressId")
+                        .HasColumnType("int");
+
                     b.Property<string>("FirstName")
                         .IsRequired()
                         .HasColumnType("longtext");
 
                     b.Property<int?>("GradeId")
                         .HasColumnType("int");
+
+                    b.Property<bool>("IsAbsence")
+                        .HasColumnType("tinyint(1)");
 
                     b.Property<string>("LastName")
                         .IsRequired()
@@ -406,12 +481,13 @@ namespace EDUBackEnd.Migrations
                     b.Property<string>("MiddleName")
                         .HasColumnType("longtext");
 
+                    b.Property<int?>("SchoolClassId")
+                        .HasColumnType("int");
+
                     b.Property<int>("SchoolId")
                         .HasColumnType("int");
 
                     b.HasKey("Id");
-
-                    b.HasIndex("SchoolId");
 
                     b.ToTable("Students");
                 });
@@ -424,6 +500,9 @@ namespace EDUBackEnd.Migrations
 
                     MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("Id"));
 
+                    b.Property<int?>("AddressId")
+                        .HasColumnType("int");
+
                     b.Property<string>("FirstName")
                         .IsRequired()
                         .HasColumnType("longtext");
@@ -440,7 +519,7 @@ namespace EDUBackEnd.Migrations
 
                     b.HasKey("Id");
 
-                    b.HasIndex("SchoolId");
+                    b.HasIndex("AddressId");
 
                     b.ToTable("Teachers");
                 });
@@ -453,7 +532,13 @@ namespace EDUBackEnd.Migrations
                     b.Property<int>("AccessFailedCount")
                         .HasColumnType("int");
 
+                    b.Property<int?>("AddressId")
+                        .HasColumnType("int");
+
                     b.Property<int?>("AdminId")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("ClassId")
                         .HasColumnType("int");
 
                     b.Property<string>("ConcurrencyStamp")
@@ -523,6 +608,8 @@ namespace EDUBackEnd.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("AddressId");
+
                     b.HasIndex("AdminId");
 
                     b.HasIndex("NormalizedEmail")
@@ -531,6 +618,8 @@ namespace EDUBackEnd.Migrations
                     b.HasIndex("NormalizedUserName")
                         .IsUnique()
                         .HasDatabaseName("UserNameIndex");
+
+                    b.HasIndex("SchoolId");
 
                     b.HasIndex("StudentId");
 
@@ -585,15 +674,63 @@ namespace EDUBackEnd.Migrations
                         },
                         new
                         {
-                            Id = "Every",
-                            Name = "Every",
-                            NormalizedName = "EVERY"
-                        },
-                        new
-                        {
                             Id = "TimeTableManager",
                             Name = "TimeTableManager",
                             NormalizedName = "TIMETABLEMANAGER"
+                        },
+                        new
+                        {
+                            Id = "Principal",
+                            Name = "Principal",
+                            NormalizedName = "PRINCIPAL"
+                        },
+                        new
+                        {
+                            Id = "PrincipalAssistant",
+                            Name = "PrincipalAssistant",
+                            NormalizedName = "PRINCIPALASSISTANT"
+                        },
+                        new
+                        {
+                            Id = "HeadTeacher",
+                            Name = "HeadTeacher",
+                            NormalizedName = "HEADTEACHER"
+                        },
+                        new
+                        {
+                            Id = "Counselor",
+                            Name = "Counselor",
+                            NormalizedName = "COUNSELOR"
+                        },
+                        new
+                        {
+                            Id = "Librarian",
+                            Name = "Librarian",
+                            NormalizedName = "LIBRARIAN"
+                        },
+                        new
+                        {
+                            Id = "Nurse",
+                            Name = "Nurse",
+                            NormalizedName = "NURSE"
+                        },
+                        new
+                        {
+                            Id = "Janitor",
+                            Name = "Janitor",
+                            NormalizedName = "JANITOR"
+                        },
+                        new
+                        {
+                            Id = "CafeteriaStaff",
+                            Name = "CafeteriaStaff",
+                            NormalizedName = "CAFETERIASTAFF"
+                        },
+                        new
+                        {
+                            Id = "ITSupport",
+                            Name = "ITSupport",
+                            NormalizedName = "ITSUPPORT"
                         });
                 });
 
@@ -705,6 +842,10 @@ namespace EDUBackEnd.Migrations
 
             modelBuilder.Entity("EDUBackEnd.Models.Timetable.ScheduleEntry", b =>
                 {
+                    b.HasOne("EDUBackEnd.Models.Users.Teacher", "ReplaceTeacher")
+                        .WithMany()
+                        .HasForeignKey("ReplaceTeacherId");
+
                     b.HasOne("EDUBackEnd.Models.Timetable.SchoolClass", "SchoolClass")
                         .WithMany()
                         .HasForeignKey("SchoolClassId")
@@ -729,6 +870,8 @@ namespace EDUBackEnd.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
+                    b.Navigation("ReplaceTeacher");
+
                     b.Navigation("SchoolClass");
 
                     b.Navigation("Subject");
@@ -738,42 +881,54 @@ namespace EDUBackEnd.Migrations
                     b.Navigation("TimeSlot");
                 });
 
+            modelBuilder.Entity("EDUBackEnd.Models.Users.Admin", b =>
+                {
+                    b.HasOne("EDUBackEnd.Models.Users.Address", "Address")
+                        .WithMany()
+                        .HasForeignKey("AddressId");
+
+                    b.Navigation("Address");
+                });
+
             modelBuilder.Entity("EDUBackEnd.Models.Users.Grade", b =>
                 {
                     b.HasOne("EDUBackEnd.Models.Users.Student", "Student")
                         .WithMany("Grades")
                         .HasForeignKey("StudentId");
 
-                    b.Navigation("Student");
-                });
-
-            modelBuilder.Entity("EDUBackEnd.Models.Users.Student", b =>
-                {
-                    b.HasOne("EDUBackEnd.Models.Users.School", "School")
+                    b.HasOne("EDUBackEnd.Models.Timetable.Subject", "Subject")
                         .WithMany()
-                        .HasForeignKey("SchoolId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+                        .HasForeignKey("SubjectId");
 
-                    b.Navigation("School");
+                    b.Navigation("Student");
+
+                    b.Navigation("Subject");
                 });
 
             modelBuilder.Entity("EDUBackEnd.Models.Users.Teacher", b =>
                 {
+                    b.HasOne("EDUBackEnd.Models.Users.Address", "Address")
+                        .WithMany()
+                        .HasForeignKey("AddressId");
+
+                    b.Navigation("Address");
+                });
+
+            modelBuilder.Entity("EDUBackEnd.Models.Users.User", b =>
+                {
+                    b.HasOne("EDUBackEnd.Models.Users.Address", "Address")
+                        .WithMany()
+                        .HasForeignKey("AddressId");
+
+                    b.HasOne("EDUBackEnd.Models.Users.Admin", "Admin")
+                        .WithMany()
+                        .HasForeignKey("AdminId");
+
                     b.HasOne("EDUBackEnd.Models.Users.School", "School")
                         .WithMany()
                         .HasForeignKey("SchoolId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
-
-                    b.Navigation("School");
-                });
-
-            modelBuilder.Entity("EDUBackEnd.Models.Users.User", b =>
-                {
-                    b.HasOne("EDUBackEnd.Models.Users.Admin", "Admin")
-                        .WithMany()
-                        .HasForeignKey("AdminId");
 
                     b.HasOne("EDUBackEnd.Models.Users.Student", "Student")
                         .WithMany()
@@ -783,7 +938,11 @@ namespace EDUBackEnd.Migrations
                         .WithMany()
                         .HasForeignKey("TeacherId");
 
+                    b.Navigation("Address");
+
                     b.Navigation("Admin");
+
+                    b.Navigation("School");
 
                     b.Navigation("Student");
 

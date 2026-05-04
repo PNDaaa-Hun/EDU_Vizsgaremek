@@ -4,6 +4,6 @@
     {
         Email,
         Push,
-        InApp
+        InApp  
     }
 }

@@ -28,7 +28,9 @@ namespace EDUBackEnd.Services.Attachment
                 Title = dto.Title,
                 Description = dto.Description,
                 AttachmentId = dto.AttachmentId,
+                Format = dto.Format,
                 CreatedAt = DateTime.UtcNow
+
             };
             await _context.Books.AddAsync(book);
             await _context.SaveChangesAsync();
@@ -53,7 +55,9 @@ namespace EDUBackEnd.Services.Attachment
                     Id = b.Id,
                     Title = b.Title,
                     Description = b.Description,
-                    AttachmentId = b.AttachmentId
+                    AttachmentId = b.AttachmentId,
+                    Format = b.Format,
+                    CreatedAt = b.CreatedAt
                 })
                 .ToListAsync();
         }
@@ -69,7 +73,9 @@ namespace EDUBackEnd.Services.Attachment
                 Id = book.Id,
                 Title = book.Title,
                 Description = book.Description,
-                AttachmentId = book.AttachmentId
+                AttachmentId = book.AttachmentId,
+                Format = book.Format,
+                CreatedAt = book.CreatedAt
             };
         }
     }

@@ -1,4 +1,6 @@
-﻿namespace EDUBackEnd.Dtos.Adding
+﻿using EDUBackEnd.Enums;
+
+namespace EDUBackEnd.Dtos.Adding
 {
     public class AddBookDto
     {
@@ -6,5 +8,6 @@
         public string? Description { get; set; }
         public string Authors { get; set; }
         public Guid AttachmentId { get; set; }
+        public BookFormat Format { get; set; }
     }
 }

@@ -31,14 +31,14 @@ namespace EDUBackEnd.Tests.Services
             var context = GetDbContext();
             var service = new GradeService(context);
 
-            var student = new Student { Id = "000000", FirstName = "John", LastName="Doe",SchoolId=1};
+            var student = new Student { Id = "000000", FirstName = "John", LastName="Doe",SchoolId=1, SchoolClassId = 1  };
             context.Students.Add(student);
             await context.SaveChangesAsync();
 
             var dto = new AddGradeDto
             {
                 StudentId = "000000",
-                Subject = "Math",
+                SubjectId = 1,
                 Value = 5,
                 GradeType = GradeType.FinalExam
             };
@@ -71,7 +71,7 @@ namespace EDUBackEnd.Tests.Services
             // Arrange
             var context = GetDbContext();
             var service = new GradeService(context);
-            var grade = new Grade { Id = 10, Value = 4, Subject = "History" };
+            var grade = new Grade { Id = 10, Value = 4, SubjectId = 1 };
             context.Grades.Add(grade);
             await context.SaveChangesAsync();
 
@@ -80,7 +80,7 @@ namespace EDUBackEnd.Tests.Services
 
             // Assert
             result.Should().NotBeNull();
-            result.Subject.Should().Be("History");
+            result.SubjectId.Should().Be(1);
         }
 
         [Fact]
@@ -100,7 +100,7 @@ namespace EDUBackEnd.Tests.Services
             // Arrange
             var context = GetDbContext();
             var service = new GradeService(context);
-            var grade = new Grade { Id = 1, Value = 3, Subject = "Art" };
+            var grade = new Grade { Id = 1, Value = 3, SubjectId = 1 };
             context.Grades.Add(grade);
             await context.SaveChangesAsync();
 
@@ -118,7 +118,7 @@ namespace EDUBackEnd.Tests.Services
             // Arrange
             var context = GetDbContext();
             var service = new GradeService(context);
-            var grade = new Grade { Id = 1, Value = 3, Subject = "Science" };
+            var grade = new Grade { Id = 1, Value = 3, SubjectId = 1 };
             context.Grades.Add(grade);
             await context.SaveChangesAsync();
 

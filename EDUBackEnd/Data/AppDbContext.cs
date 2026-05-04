@@ -32,6 +32,7 @@ namespace EDUBackEnd.Data
         public DbSet<TimeSlot> TimeSlots { get; set; }
         public DbSet<TeachingRequirement> TeachingRequirements { get; set; }
         public DbSet<ScheduleEntry> ScheduleEntries { get; set; }
+        public DbSet<Address> Addresses { get; set; }
         public DbSet<Models.Attachment.Attachments> Attachments => Set<Models.Attachment.Attachments>();
         public DbSet<Message> Messages { get; set; }
         public AppDbContext(ICurrentSchoolService currentSchoolService,
@@ -78,16 +79,66 @@ namespace EDUBackEnd.Data
                 },
                 new IdentityRole
                 {
-                    Id = "Every",
-                    Name = "Every",
-                    NormalizedName = "EVERY"
-                },
-                new IdentityRole
-                {
                     Id = "TimeTableManager",
                     Name = "TimeTableManager",
                     NormalizedName = "TIMETABLEMANAGER"
+                },
+                new IdentityRole
+                {
+                    Id = "Principal",
+                    Name = "Principal",
+                    NormalizedName = "PRINCIPAL"
+                },
+                new IdentityRole
+                {
+                    Id = "PrincipalAssistant",
+                    Name = "PrincipalAssistant",
+                    NormalizedName = "PRINCIPALASSISTANT"
+                },
+                new IdentityRole
+                {
+                    Id = "HeadTeacher",
+                    Name = "HeadTeacher",
+                    NormalizedName = "HEADTEACHER"
+                },
+                new IdentityRole
+                {
+                    Id = "Counselor",
+                    Name = "Counselor",
+                    NormalizedName = "COUNSELOR"
+                },
+                new IdentityRole
+                {
+                    Id = "Librarian",
+                    Name = "Librarian",
+                    NormalizedName = "LIBRARIAN"
+                },
+                new IdentityRole
+                {
+                    Id = "Nurse",
+                    Name = "Nurse",
+                    NormalizedName = "NURSE"
+                },
+                new IdentityRole
+                {
+                    Id = "Janitor",
+                    Name = "Janitor",
+                    NormalizedName = "JANITOR"
+                },
+                new IdentityRole
+                {
+                    Id = "CafeteriaStaff",
+                    Name = "CafeteriaStaff",
+                    NormalizedName = "CAFETERIASTAFF"
+                },
+                new IdentityRole
+                {
+                    Id = "ITSupport",
+                    Name = "ITSupport",
+                    NormalizedName = "ITSUPPORT"
                 }
+
+
             };
             modelBuilder.Entity<IdentityRole>().HasData(roles);
             base.OnModelCreating(modelBuilder);

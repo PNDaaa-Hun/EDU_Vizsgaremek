@@ -6,8 +6,7 @@ namespace EDUBackEnd.Services.Chat
     {
         public string GetUserId(HubConnectionContext connection)
         {
-            
-            return connection.User?.FindFirst("sub")?.Value;
+            return connection.User?.FindFirst("sub")?.Value ?? string.Empty;
         }
     }
 }

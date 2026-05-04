@@ -69,7 +69,8 @@ namespace EDUBackEnd.Test.ServiceTests
                 FirstName = "John",
                 LastName = "Doe",
                 MiddleName = "Middle",
-                SchoolId = 1
+                SchoolId = 1,
+                SchoolClassId = 1,
             };
 
             var result = await service.CreateStudentAsync(student);
@@ -91,9 +92,10 @@ namespace EDUBackEnd.Test.ServiceTests
             var student = await service.CreateStudentAsync(new Student
             {
                 FirstName = "Jane",
-                LastName = "Smith",
+                LastName = "Doe",
                 MiddleName = "Middle",
-                SchoolId = 1
+                SchoolId = 1,
+                SchoolClassId = 1
             });
 
             var result = await service.GetStudentByIdAsync(student.Id);
@@ -122,10 +124,11 @@ namespace EDUBackEnd.Test.ServiceTests
 
             var student = await service.CreateStudentAsync(new Student
             {
-                FirstName = "Old",
-                LastName = "Name",
+                FirstName = "John",
+                LastName = "Doe",
                 MiddleName = "Middle",
                 SchoolId = 1,
+                SchoolClassId = 1
             });
 
             student.FirstName = "New";
@@ -145,15 +148,17 @@ namespace EDUBackEnd.Test.ServiceTests
             var student = await service.CreateStudentAsync(new Student
             {
                 Id = "AAAAAA",
-                FirstName = "Delete",
-                LastName = "Me",
+                FirstName = "John",
+                LastName = "Doe",
                 MiddleName = "Middle",
                 SchoolId = 1,
+                SchoolClassId = 1
             });
             var user = new User
             {
                 Id = Guid.NewGuid().ToString(),
-                StudentId = student.Id
+                StudentId = student.Id,
+                ClassId = student.SchoolClassId,
             };
             context.Users.Add(user);
             await context.SaveChangesAsync();
@@ -187,10 +192,10 @@ namespace EDUBackEnd.Test.ServiceTests
 
             var admin = new Admin
             {
-                FirstName = "Admin",
-                LastName = "User",
+                FirstName = "John",
+                LastName = "Doe",
+                MiddleName = "Middle",
                 SchoolId = 1,
-                MiddleName = "Middle"
             };
 
             await service.CreateAdminAsync(admin);
@@ -281,8 +286,8 @@ namespace EDUBackEnd.Test.ServiceTests
             var userManagerMock = GetMockUserManager();
             var service = GetService(context, userManagerMock);
 
-            await service.CreateStudentAsync(new Student { FirstName = "A" , LastName = "A", SchoolId = 1});
-            await service.CreateStudentAsync(new Student {FirstName = "B", LastName = "B", SchoolId = 1 });
+            await service.CreateStudentAsync(new Student { FirstName = "A" , LastName = "A", SchoolId = 1, SchoolClassId = 1 });
+            await service.CreateStudentAsync(new Student {FirstName = "B", LastName = "B", SchoolId = 1, SchoolClassId = 1 });
 
             var result = await service.GetStudentsAsync();
 

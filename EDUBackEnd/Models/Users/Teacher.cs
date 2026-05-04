@@ -13,10 +13,10 @@ namespace EDUBackEnd.Models.Users
         public required string FirstName { get; set; }
         public string? MiddleName { get; set; }
         public required string LastName { get; set; }
-
-        [ForeignKey(nameof(School))]
         public required int SchoolId { get; set; }
-        public School? School { get; set; }
+        public Address? Address { get; set; }
+        [ForeignKey("Addresses")]
+        public int? AddressId { get; set; }
 
     }
 }

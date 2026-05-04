@@ -20,12 +20,12 @@ namespace EDUBackEnd.Services.Auth
 
             if(count >= 5)
             {
-                _cache.Set($"BLOCK_{ip}", true, TimeSpan.FromMinutes(1)); //Testing With 1 minute block
+                _cache.Set($"BLOCK_{ip}", true, TimeSpan.FromMinutes(10)); 
                 _cache.Remove(key);
             }
             else
             {
-                 _cache.Set(key, count, TimeSpan.FromMinutes(5)); //Tesing With 5 minutes window
+                 _cache.Set(key, count, TimeSpan.FromMinutes(10));
             }
         }
 

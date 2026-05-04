@@ -1,5 +1,6 @@
 ﻿using EDUBackEnd.Enums;
 using EDUBackEnd.Interfaces.Auth;
+using EDUBackEnd.Models.Users;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.IdentityModel.Tokens;
 using System.IdentityModel.Tokens.Jwt;
@@ -34,6 +35,11 @@ namespace EDUBackEnd.Services.Auth
             }
 
             claims.Add(new Claim("SchoolId", user.SchoolId.ToString()));
+            if(user.TeacherId != null)
+            {
+                claims.Add(new Claim("TeacherId", user.TeacherId.ToString()!));
+            }
+             claims.Add(new Claim("SchoolClassId", user.ClassId.ToString()!));
 
             var creds = new SigningCredentials(_key, SecurityAlgorithms.HmacSha256);
 

@@ -35,13 +35,45 @@ namespace EDUBackEnd.Services.School
             var classes = new SchoolClass
             {
                 Name = name,
-                SchoolId = _context.CurrentSchoolId
+                SchoolId = _context.CurrentSchoolId,
+                CreatedAt = DateTime.UtcNow,
             };
 
             await _context.SchoolClasses.AddAsync(classes);
             await _context.SaveChangesAsync();
 
             return classes;
+        }
+
+        public async Task<SchoolClass> GetClassByIdAsync(int id)
+        {
+            return await _context.SchoolClasses
+                .Where(c => c.SchoolId == _context.CurrentSchoolId && c.Id == id)
+                .FirstOrDefaultAsync();
+        }
+
+        public async Task<SchoolClass> UpdateClassAsync(int id, string name)
+        {
+            var classes = await _context.SchoolClasses
+                .Where(c => c.SchoolId == _context.CurrentSchoolId && c.Id == id)
+                .FirstOrDefaultAsync();
+            if (classes == null)
+                return null;
+            classes.Name = name;
+            await _context.SaveChangesAsync();
+            return classes;
+        }
+        /// Delete class (could delete student within class)
+        public async Task<bool> DeleteClassAsync(int id)
+        {
+            var classes = await _context.SchoolClasses
+                .Where(c => c.SchoolId == _context.CurrentSchoolId && c.Id == id)
+                .FirstOrDefaultAsync();
+            if (classes == null)
+                return false;
+            _context.SchoolClasses.Remove(classes);
+            await _context.SaveChangesAsync();
+            return true;
         }
 
         public async Task<List<SchoolClass>> GetClassesAsync()

@@ -6,6 +6,15 @@
         Teacher = 2,
         Student = 3,
         TimetableManager = 4,
-        Every = 5 // test purposes only, not a real role
+        Principal = 5,
+        PrincipalAssistant = 6,
+        HeadTeacher = 7,
+        Counselor = 8,
+        Librarian = 9,
+        Nurse = 10,
+        Janitor = 11,
+        CafeteriaStaff = 12,
+        SecurityGuard = 13,
+        ITSupport = 14,
     }
 }

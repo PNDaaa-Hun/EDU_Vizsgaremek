@@ -56,7 +56,8 @@ namespace EDUBackEnd.Controllers.User
                     UserName = dto.Email,
                     Email = dto.Email,
                     PhoneNumber = dto.Phone,
-                    SchoolId = dto.SchoolId
+                    SchoolId = dto.SchoolId,
+                    ClassId = dto.ClassId
                 };
 
                 var createdUser = await _userManager.CreateAsync(user, dto.Password);
@@ -89,6 +90,7 @@ namespace EDUBackEnd.Controllers.User
                             MiddleName = dto.MiddleName,
                             LastName = dto.LastName,
                             SchoolId = dto.SchoolId,
+                            
                         };
                         await _adminService.CreateTeacherAsync(teacher);
                         user.TeacherId = teacher.Id;
@@ -100,7 +102,8 @@ namespace EDUBackEnd.Controllers.User
                             FirstName = dto.FirstName,
                             MiddleName = dto.MiddleName,
                             LastName = dto.LastName,
-                            SchoolId = dto.SchoolId
+                            SchoolId = dto.SchoolId,
+                            SchoolClassId = dto.ClassId
                         };
                         var createdStudent = await _adminService.CreateStudentAsync(student);
                         user.StudentId = createdStudent.Id;
@@ -127,7 +130,7 @@ namespace EDUBackEnd.Controllers.User
 
                 return Ok(new
                 {
-                    Message = "Registration successful. Please check your email to confirm your account."
+                    Message = "A regisztráció sikeres. Kérjük, ellenőrizze az e-mailjét a fiókja megerősítéséhez."
                 });
             }
             catch
@@ -278,6 +281,7 @@ namespace EDUBackEnd.Controllers.User
                 UserName = user.UserName!,
                 Email = user.Email!,
                 Role = (await _userManager.GetRolesAsync(user)).First()!,
+                SchoolClassId = user.Student.SchoolClassId ?? null, 
                 Token = await _tokenService.CreateToken(user)
             });
         }

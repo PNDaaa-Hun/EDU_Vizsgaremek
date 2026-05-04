@@ -1,5 +1,6 @@
 ﻿using EDUBackEnd.Data;
 using EDUBackEnd.Dtos.Adding;
+using EDUBackEnd.Dtos.List;
 using EDUBackEnd.Enums;
 using EDUBackEnd.Interfaces.User;
 using EDUBackEnd.Models.Users;
@@ -25,13 +26,16 @@ namespace EDUBackEnd.Services.User
             var grade = new Grade
             {
                 StudentId = dto.StudentId,
-                Subject = dto.Subject,
+                SubjectId = dto.SubjectId,
                 Value = dto.Value,
                 GradeType = dto.GradeType,
-                CreatedAt = DateTime.UtcNow,
-                UpdatedAt = null
+                CreatedAt = DateTime.UtcNow
             };
+
             await _context.Grades.AddAsync(grade);
+
+            student.Grades?.Add(grade);
+
             await _context.SaveChangesAsync();
         }
 
@@ -62,6 +66,39 @@ namespace EDUBackEnd.Services.User
             _context.Grades.Update(grade);
             await _context.SaveChangesAsync();
 
+        }
+
+        public async Task<List<Grade>> GetGradesByStudentAndSubjectAsync(string studentId, int subjectId)
+        {
+            return await _context.Grades.Include(g => g.Subject)
+                .Where(g => g.StudentId == studentId && g.SubjectId == subjectId)
+                .OrderByDescending(g => g.CreatedAt)
+                .ToListAsync();
+        }
+
+        public async Task<List<StudentListDto>> GetStudentsByClassAsync(int schoolClassId)
+        {
+            return await _context.Students
+                .Where(s => s.SchoolClassId == schoolClassId)
+                .Select(s => new StudentListDto
+                {
+                    Id = s.Id,
+                    FirstName = s.FirstName,
+                    LastName = s.LastName
+                })
+                .ToListAsync();
+        }
+
+        public async Task<List<Grade>> GetGradesByStudentIdAsync(string studentId)
+        {
+            return await _context.Grades.Where(g => g.StudentId == studentId)
+                .OrderByDescending(g => g.CreatedAt)
+                .ToListAsync();
+        }
+
+        public async Task<Student> GetStudentByIdAsync(string studentId)
+        {
+            return await _context.Students.FirstOrDefaultAsync(s => s.Id == studentId);
         }
     }
 }
